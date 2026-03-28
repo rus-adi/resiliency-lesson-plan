@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Helen Keller — Beyond the Miracle Story | 5. Resiliency Lesson Plan</title>
+<style>
+:root{
+  --bg:#07111a; --bg2:#122236; --card:#14283d; --card2:rgba(255,255,255,.07);
+  --text:#eef7fc; --muted:#c7ddec; --line:rgba(255,255,255,.12); --accent:#8fd7ff; --accent2:#ffe38a; --accent3:#b6a7ff;
+  --good:#9fe6b4; --warn:#ffd98a; --bad:#ff9b99; --shadow:0 20px 48px rgba(0,0,0,.28); --radius:24px; --max:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0; color:var(--text); font-family:Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background:radial-gradient(circle at top right, color-mix(in srgb, var(--accent) 16%, transparent), transparent 28%), radial-gradient(circle at top left, color-mix(in srgb, var(--accent2) 14%, transparent), transparent 22%), linear-gradient(180deg, var(--bg), var(--bg2) 34%, #0b1622 100%); line-height:1.58; padding-bottom:88px; scroll-padding-top:110px;}
+a{color:inherit}
+img,svg{display:block; max-width:100%}
+.skip-link{position:fixed; left:12px; top:10px; z-index:2200; padding:.75rem 1rem; border-radius:999px; background:#fff; color:#09131d; font-weight:900; text-decoration:none; transform:translateY(-140%); transition:transform .18s ease; box-shadow:var(--shadow);}
+.skip-link:focus{transform:translateY(0)}
+.progress-shell{position:fixed; inset:0 0 auto 0; height:8px; background:rgba(255,255,255,.06); z-index:2100;}
+.progress-bar{height:100%; width:0%; background:linear-gradient(90deg,var(--accent),var(--accent2),var(--accent3)); border-radius:999px;}
+.system-nav-wrap{padding:18px 18px 0; position:sticky; top:8px; z-index:2000;}
+.system-nav{width:min(var(--max), 100%); margin:0 auto; display:flex; gap:.6rem; flex-wrap:wrap; align-items:center; justify-content:space-between; padding:.8rem; border-radius:20px; background:rgba(10,21,31,.84); border:1px solid var(--line); box-shadow:var(--shadow); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px);}
+.system-brand{display:flex; align-items:center; gap:.55rem; font-weight:900; color:#eaf6ff;}
+.system-brand::before{content:""; width:.78rem; height:.78rem; border-radius:999px; background:linear-gradient(135deg,var(--accent),var(--accent2));}
+.nav-links{display:flex; gap:.6rem; flex-wrap:wrap; align-items:center;}
+.system-link,.grade-btn,.mini-btn,.check-btn,.reset-btn,.scenario-option,.sort-btn{display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:.78rem 1rem; border-radius:16px; text-decoration:none; font-weight:800; font:inherit; border:1px solid var(--line); background:rgba(255,255,255,.06); color:var(--text); cursor:pointer;}
+.system-link:hover,.system-link:focus-visible,.grade-btn:hover,.grade-btn:focus-visible,.mini-btn:hover,.mini-btn:focus-visible,.check-btn:hover,.reset-btn:hover,.scenario-option:hover,.sort-btn:hover{background:rgba(255,255,255,.11); outline:none}
+.grade-toggle{display:flex; gap:.5rem; flex-wrap:wrap;}
+.grade-btn.active{background:linear-gradient(135deg, color-mix(in srgb, var(--accent) 24%, transparent), color-mix(in srgb, var(--accent2) 22%, transparent)); border-color:rgba(255,255,255,.18);}
+.shell{width:min(var(--max), 100%); margin:0 auto;}
+.hero{padding:26px 18px 22px;}
+.hero-grid{display:grid; gap:1rem; grid-template-columns:1.04fr .96fr; align-items:stretch;}
+.hero-copy,.hero-art,.section{padding:1.15rem; border-radius:26px; border:1px solid var(--line); background:linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.04)); box-shadow:var(--shadow);}
+.eyebrow{display:inline-flex; align-items:center; gap:.55rem; padding:.45rem .82rem; border-radius:999px; background:rgba(255,255,255,.06); border:1px solid var(--line); color:#eaf6ff; font-size:.92rem; font-weight:800; width:max-content;}
+.eyebrow::before{content:""; width:.72rem; height:.72rem; border-radius:999px; background:linear-gradient(135deg,var(--accent),var(--accent2));}
+h1{margin:.85rem 0 .45rem; font-size:clamp(2.05rem, 4.9vw, 4.1rem); line-height:1.03; letter-spacing:-.03em; max-width:12ch;}
+.hero-copy p{margin:0; color:#d8e9f5; font-size:clamp(1rem, 2.1vw, 1.1rem); max-width:60ch;}
+.hero-meta{display:flex; gap:.7rem; flex-wrap:wrap; margin:1rem 0 .8rem;}
+.hero-pill,.tag{padding:.62rem .82rem; border-radius:999px; background:rgba(255,255,255,.06); border:1px solid var(--line); color:#eaf6ff; font-weight:800;}
+.tag-row{display:flex; gap:.55rem; flex-wrap:wrap; margin-top:.85rem}
+.hero-actions{display:flex; gap:.75rem; flex-wrap:wrap; margin-top:1rem;}
+main{padding:0 18px 42px;}
+.quick-nav{position:sticky; top:90px; z-index:1500; padding:0 18px 10px;}
+.quick-nav-inner{width:min(var(--max), 100%); margin:0 auto; display:flex; gap:.65rem; flex-wrap:wrap; padding:.8rem; border-radius:20px; border:1px solid var(--line); background:rgba(12,24,35,.86); box-shadow:var(--shadow); backdrop-filter: blur(12px);}
+.mini-btn{min-height:40px; padding:.62rem .86rem; font-size:.94rem;}
+.stack{display:grid; gap:1rem;}
+.section h2{margin:.1rem 0 .38rem; font-size:clamp(1.36rem, 3vw, 1.96rem);}
+.section p{margin:0; color:var(--muted)}
+.section-lead{margin:.2rem 0 .95rem !important; max-width:74ch;}
+[data-block]{display:none;}
+body[data-grade="middle"] [data-block="middle"]{display:block;}
+body[data-grade="high"] [data-block="high"]{display:block;}
+.info-grid,.two-col,.scenario-grid,.reflection-grid,.footer-grid{display:grid; gap:1rem;}
+.info-grid{grid-template-columns:repeat(auto-fit,minmax(230px,1fr));}
+.two-col{grid-template-columns:repeat(auto-fit,minmax(260px,1fr));}
+.timeline{display:grid; gap:.95rem; grid-template-columns:repeat(auto-fit,minmax(210px,1fr));}
+.timeline-card,.note-card,.focus-card,.source-card,.footer-card{padding:1rem; border-radius:20px; border:1px solid var(--line); background:linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,.04));}
+.timeline-year{display:inline-flex; padding:.38rem .65rem; border-radius:999px; background:rgba(255,255,255,.08); border:1px solid var(--line); font-weight:900; color:#fff; font-size:.92rem; margin-bottom:.6rem;}
+.timeline-card h3,.note-card h3,.focus-card h3,.source-card h3,.footer-card h3{margin:.15rem 0 .35rem; font-size:1.08rem;}
+.timeline-card p,.note-card p,.focus-card p,.source-card p,.footer-card p{margin:0; color:var(--muted)}
+.bullet-card{padding:1rem; border-radius:20px; border:1px solid var(--line); background:linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,.04));}
+.bullet-card h3{margin:.15rem 0 .5rem; font-size:1.05rem;}
+.bullet-card ul{margin:0; padding-left:1.1rem; color:var(--muted)}
+.bullet-card li + li{margin-top:.55rem}
+.label-good{color:#f7fff8;}
+.label-good::before{content:"✓ "; color:var(--good); font-weight:900;}
+.label-crit::before{content:"? "; color:var(--warn); font-weight:900;}
+.sort-grid{display:grid; gap:.9rem;}
+.sort-card{padding:1rem; border-radius:20px; border:1px solid var(--line); background:linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,.04));}
+.sort-head{display:grid; grid-template-columns:auto 1fr; gap:.8rem; align-items:flex-start;}
+.sort-no{width:2rem; height:2rem; border-radius:999px; display:grid; place-items:center; font-weight:900; background:rgba(255,255,255,.08); border:1px solid var(--line);}
+.sort-head p{margin:.05rem 0 0; color:#eef7fc; font-weight:700;}
+.sort-actions{display:flex; gap:.55rem; flex-wrap:wrap; margin:.85rem 0 .65rem;}
+.sort-btn.selected{background:linear-gradient(135deg, color-mix(in srgb, var(--accent) 20%, transparent), color-mix(in srgb, var(--accent2) 18%, transparent)); border-color:rgba(255,255,255,.18);}
+.sort-card.is-correct{border-color:rgba(159,230,180,.45); background:linear-gradient(180deg, rgba(159,230,180,.11), rgba(255,255,255,.03));}
+.sort-card.is-wrong{border-color:rgba(255,155,153,.45); background:linear-gradient(180deg, rgba(255,155,153,.12), rgba(255,255,255,.03));}
+.sort-feedback{display:none; color:var(--muted);}
+.sort-card.graded .sort-feedback{display:block;}
+.sort-toolbar{display:flex; gap:.75rem; flex-wrap:wrap; align-items:center; margin-top:.95rem;}
+.status-chip{padding:.58rem .82rem; border-radius:999px; background:rgba(255,255,255,.06); border:1px solid var(--line); font-weight:800;}
+.scenario-grid{grid-template-columns:1fr;}
+.scenario-option{justify-content:flex-start; text-align:left; width:100%;}
+.scenario-option.selected{background:linear-gradient(135deg, color-mix(in srgb, var(--accent) 22%, transparent), color-mix(in srgb, var(--accent2) 18%, transparent)); border-color:rgba(255,255,255,.2);}
+.scenario-feedback{margin-top:.9rem; padding:1rem; border-radius:18px; background:rgba(255,255,255,.05); border:1px solid var(--line); color:var(--muted); min-height:66px;}
+.reflection-grid{grid-template-columns:repeat(auto-fit,minmax(280px,1fr));}
+.prompt-card{padding:1rem; border-radius:20px; border:1px solid var(--line); background:linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,.04));}
+.prompt-card h3{margin:.1rem 0 .5rem; font-size:1.03rem;}
+.prompt-card ol,.prompt-card ul{margin:0; padding-left:1.05rem; color:var(--muted)}
+.challenge-box{padding:1rem; border-radius:20px; border:1px dashed rgba(255,255,255,.24); background:rgba(255,255,255,.04); color:#eef7fc; font-weight:700;}
+textarea{width:100%; min-height:130px; resize:vertical; padding:1rem; border-radius:18px; border:1px solid var(--line); background:rgba(6,12,18,.34); color:var(--text); font:inherit; line-height:1.48;}
+textarea::placeholder{color:#a8bfd1}
+textarea:focus-visible, .sort-btn:focus-visible, .scenario-option:focus-visible, .check-btn:focus-visible, .reset-btn:focus-visible{outline:3px solid color-mix(in srgb, var(--accent) 50%, white); outline-offset:2px;}
+details{padding:1rem; border-radius:20px; border:1px solid var(--line); background:rgba(255,255,255,.05);}
+summary{cursor:pointer; font-weight:900;}
+.source-list{margin:.55rem 0 0; padding-left:1.08rem; color:var(--muted);}
+.source-list li + li{margin-top:.45rem}
+.bottom-dock{position:sticky; bottom:10px; z-index:1200; padding:0 18px;}
+.bottom-dock-inner{width:min(var(--max), 100%); margin:0 auto; display:flex; gap:.6rem; flex-wrap:wrap; padding:.75rem; border-radius:20px; border:1px solid var(--line); background:rgba(10,21,31,.88); box-shadow:var(--shadow);}
+.footer-note{color:#c7ddec; font-size:.93rem; width:min(var(--max), 100%); margin:0 auto; padding:0 18px 18px;}
+@media (max-width: 920px){
+  .hero-grid{grid-template-columns:1fr;}
+}
+@media (max-width: 760px){
+  .system-nav{justify-content:flex-start}
+  .quick-nav{top:126px}
+}
+@media (max-width: 600px){
+  .system-brand{width:100%}
+  h1{max-width:none}
+  .hero-copy,.hero-art,.section{padding:1rem}
+  .sort-actions{flex-direction:column;}
+  .sort-btn{width:100%; justify-content:flex-start;}
+}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  *{transition:none !important; animation:none !important}
+}
+</style>
+</head>
+<body data-grade="middle">
+<div aria-hidden="true" class="progress-shell"><div class="progress-bar" id="progressBar"></div></div>
+<a class="skip-link" href="#main">Skip to lesson</a>
+<div class="system-nav-wrap"><nav class="system-nav"><span class="system-brand">5. Resiliency Lesson Plan</span><a class="system-link" href="START_HERE_5_Resiliency_Lesson_Plan.html">Start</a><a class="system-link" href="resilience_curriculum_master_hub.html">Browse All</a><a class="system-link" href="resilience_lessons_hub.html">Story Arcade</a><a class="system-link" href="resilience_next_level_blueprint.html">Next Level Plan</a><div aria-label="Choose grade band" class="grade-toggle" role="group"><button class="grade-btn" data-grade-choice="middle" type="button">Middle school</button><button class="grade-btn" data-grade-choice="high" type="button">High school</button></div></nav></div>
+<header class="hero">
+<div class="shell hero-grid">
+<div class="hero-copy">
+<span class="eyebrow">History &amp; Critique Story</span>
+<h1>Helen Keller — Beyond the Miracle Story</h1>
+<p>Resilience is not only about learning to communicate. It can also mean using your voice, your platform, and your partnerships for something larger than yourself.</p>
+<div class="hero-meta">
+<span class="hero-pill">Story arcade · ages 12–18</span>
+<span class="hero-pill">15–22 min</span>
+<span class="hero-pill">Admire + question</span>
+</div>
+<div class="tag-row"><span class="tag">communication</span><span class="tag">advocacy</span><span class="tag">hidden helpers</span></div>
+<div class="hero-actions">
+<a class="system-link" href="#timeline">Start the story</a>
+<a class="system-link" href="#sort">Sort the claims</a>
+<button class="reset-btn" id="resetLesson" type="button">Reset this lesson</button>
+</div>
+</div>
+<div class="hero-art">
+<svg aria-label="Poster graphic for Helen Keller — Beyond the Miracle Story" role="img" viewbox="0 0 700 520" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<lineargradient id="g" x1="0" x2="1" y1="0" y2="1">
+<stop offset="0%" stop-color="#8fd7ff"></stop>
+<stop offset="55%" stop-color="#ffe38a"></stop>
+<stop offset="100%" stop-color="#b6a7ff"></stop>
+</lineargradient>
+</defs>
+<rect fill="#0e1722" height="520" rx="28" width="700" x="0" y="0"></rect>
+<rect fill="url(#g)" height="484" opacity="0.96" rx="24" width="664" x="18" y="18"></rect>
+<circle cx="620" cy="92" fill="white" opacity="0.09" r="120"></circle>
+<circle cx="90" cy="430" fill="white" opacity="0.08" r="130"></circle>
+<g fill="none" opacity="0.22" stroke="white" stroke-linecap="round" stroke-width="6">
+<path d="M430 360 C470 300, 495 260, 520 200"></path>
+<path d="M520 200 C535 170, 555 156, 584 150"></path>
+<path d="M520 200 C548 210, 575 223, 610 244"></path>
+<path d="M520 200 C505 165, 497 144, 494 118"></path>
+<path d="M520 200 C488 218, 461 236, 428 268"></path>
+<circle cx="520" cy="200" r="16"></circle>
+<circle cx="585" cy="149" r="10"></circle>
+<circle cx="614" cy="247" r="10"></circle>
+<circle cx="494" cy="117" r="10"></circle>
+<circle cx="423" cy="272" r="10"></circle>
+</g>
+<text fill="rgba(255,255,255,.88)" font-family="Inter,Segoe UI,sans-serif" font-size="22" font-weight="800" x="56" y="78">5. Resiliency Lesson Plan</text>
+<text fill="rgba(255,255,255,.82)" font-family="Inter,Segoe UI,sans-serif" font-size="20" font-weight="700" x="56" y="118">History &amp; Critique Story • 1880s–1960s</text>
+<text fill="white" font-family="Inter,Segoe UI,sans-serif" font-size="48" font-weight="900" letter-spacing="-1.1" x="56" y="166"><tspan x="56" y="166">Helen Keller</tspan><tspan x="56" y="224">Beyond the Miracle Story</tspan></text>
+<foreignobject height="150" width="320" x="56" y="250">
+<div style="font-family:Inter,Segoe UI,sans-serif; color:rgba(255,255,255,.92); font-size:20px; line-height:1.35; font-weight:600;" xmlns="http://www.w3.org/1999/xhtml">Resilience is not only about learning to communicate. It can also mean using your voice, your platform, and your partnerships for something larger than yourself.</div>
+</foreignobject>
+<rect fill="rgba(7,17,26,.32)" height="46" rx="22" stroke="rgba(255,255,255,.18)" width="258" x="56" y="432"></rect>
+<text fill="white" font-family="Inter,Segoe UI,sans-serif" font-size="22" font-weight="800" x="76" y="462">Admire it. Question it.</text>
+</svg>
+</div>
+</div>
+</header>
+<div class="quick-nav">
+<div class="quick-nav-inner">
+<a class="mini-btn" href="#overview">Overview</a>
+<a class="mini-btn" href="#timeline">Timeline</a>
+<a class="mini-btn" href="#lens">Admire / Question</a>
+<a class="mini-btn" href="#sort">Sort</a>
+<a class="mini-btn" href="#decision">Decision</a>
+<a class="mini-btn" href="#reflect">Reflect</a>
+</div>
+</div>
+<main id="main">
+<div class="shell stack">
+<section class="section" id="overview">
+<h2>What this lesson helps students practice</h2>
+<p class="section-lead">Many students hear a short version of Helen Keller’s life and stop there. This lesson invites them to go farther — into partnership, advocacy, and what gets erased by the word 'miracle.'</p>
+<div class="info-grid">
+<article class="focus-card"><h3>Resilience focus</h3><p>This lesson helps students understand resilience as communication, trust, and continued public purpose. It also helps them see that success stories can flatten a person if they stop too early.</p></article>
+<article class="focus-card"><h3>High-school lens</h3><p>High-school students can examine who a simplified story is written for. They can ask what is lost when Keller is remembered mainly as a child who learned words instead of as a writer, activist, and public advocate.</p></article>
+<article class="focus-card"><h3>How to use it</h3><p>Move through the short story, sort the claims, make one decision, and finish with a transfer challenge. Students do not need to know every historical detail to understand the bigger lesson about voice and representation.</p></article>
+</div>
+<details style="margin-top:1rem"><summary>Teacher move</summary><p style="margin-top:.65rem">Useful when discussing disability, communication, or how public narratives erase complexity. Keep the tone respectful and avoid treating disability as a prop for non-disabled inspiration.</p></details>
+</section>
+<section class="section" id="timeline">
+<h2>Story timeline</h2>
+<p class="section-lead">The goal is not to memorize every date. The goal is to notice where persistence, barriers, choices, supports, and consequences show up.</p>
+<div class="timeline"><article class="timeline-card"><span class="timeline-year">1882</span><h3>Life changes fast</h3><p>The American Foundation for the Blind says Keller lost both sight and hearing after illness at 19 months old.</p></article><article class="timeline-card"><span class="timeline-year">1887</span><h3>A partnership begins</h3><p>AFB’s chronology says Anne Sullivan arrived at the Keller home in March 1887 and began teaching manual sign language into Helen’s hand.</p></article><article class="timeline-card"><span class="timeline-year">Early adulthood</span><h3>Communication expands into public life</h3><p>Keller became a writer and public speaker whose life moved far beyond the early breakthrough scene.</p></article><article class="timeline-card"><span class="timeline-year">1924–1960s</span><h3>Advocacy, not just inspiration</h3><p>AFB says she worked with the organization for more than 40 years; the Helen Keller Archive also describes her as a feminist, suffragist, social activist, and pacifist.</p></article></div>
+</section>
+<section class="section" id="lens">
+<h2>Admire it. Question it.</h2>
+<p class="section-lead">A strong resilience lesson does both. It notices what is admirable and what deserves sharper thinking.</p>
+<div class="two-col"><article class="bullet-card"><h3 class="label-good">What students can admire</h3><ul><li>She kept building language and communication after deep frustration and isolation.</li><li>She turned personal breakthrough into public advocacy for others.</li><li>Her story shows resilience through relationship, not just solo effort.</li></ul></article><article class="bullet-card"><h3 class="label-crit">What students can question</h3><ul><li>The familiar 'miracle child' version often erases Anne Sullivan’s labor and partnership.</li><li>It also leaves out Keller’s adult political and social activism.</li><li>A disability story becomes weaker when it is told only to make non-disabled audiences feel inspired.</li></ul></article></div>
+<div class="tag-row" style="margin-top:1rem"><span class="tag">Not hero worship</span><span class="tag">Not cheap takedowns</span><span class="tag">Accurate admiration</span></div>
+</section>
+<section class="section" id="sort">
+<h2>Sort the statements</h2>
+<p class="section-lead">For each statement, choose the best label: Resilience Move, Fair Criticism, or Oversimplified Take.</p>
+<div class="sort-grid"><article class="sort-card" data-answer="oversimplified">
+<div class="sort-head"><span class="sort-no">1</span><p>Helen Keller’s story is only about a child learning words.</p></div>
+<div aria-label="Choose label for statement 1" class="sort-actions" role="group">
+<button class="sort-btn" data-cat="resilience" type="button">Resilience move</button><button class="sort-btn" data-cat="criticism" type="button">Fair criticism</button><button class="sort-btn" data-cat="oversimplified" type="button">Oversimplified take</button>
+</div>
+<div aria-live="polite" class="sort-feedback">That leaves out most of her adult life and work.</div>
+</article><article class="sort-card" data-answer="resilience">
+<div class="sort-head"><span class="sort-no">2</span><p>Working with a dedicated teacher can be part of resilience, not a weakness.</p></div>
+<div aria-label="Choose label for statement 2" class="sort-actions" role="group">
+<button class="sort-btn" data-cat="resilience" type="button">Resilience move</button><button class="sort-btn" data-cat="criticism" type="button">Fair criticism</button><button class="sort-btn" data-cat="oversimplified" type="button">Oversimplified take</button>
+</div>
+<div aria-live="polite" class="sort-feedback">Partnership helped make communication possible.</div>
+</article><article class="sort-card" data-answer="criticism">
+<div class="sort-head"><span class="sort-no">3</span><p>It is fair to question miracle narratives that erase activism and support.</p></div>
+<div aria-label="Choose label for statement 3" class="sort-actions" role="group">
+<button class="sort-btn" data-cat="resilience" type="button">Resilience move</button><button class="sort-btn" data-cat="criticism" type="button">Fair criticism</button><button class="sort-btn" data-cat="oversimplified" type="button">Oversimplified take</button>
+</div>
+<div aria-live="polite" class="sort-feedback">The fuller story is more respectful and more useful.</div>
+</article><article class="sort-card" data-answer="criticism">
+<div class="sort-head"><span class="sort-no">4</span><p>A strong version of this story includes access, advocacy, and disability history — not just inspiration.</p></div>
+<div aria-label="Choose label for statement 4" class="sort-actions" role="group">
+<button class="sort-btn" data-cat="resilience" type="button">Resilience move</button><button class="sort-btn" data-cat="criticism" type="button">Fair criticism</button><button class="sort-btn" data-cat="oversimplified" type="button">Oversimplified take</button>
+</div>
+<div aria-live="polite" class="sort-feedback">That gives students a wider and truer picture.</div>
+</article><article class="sort-card" data-answer="resilience">
+<div class="sort-head"><span class="sort-no">5</span><p>Learning new ways to communicate after deep frustration is a resilience move.</p></div>
+<div aria-label="Choose label for statement 5" class="sort-actions" role="group">
+<button class="sort-btn" data-cat="resilience" type="button">Resilience move</button><button class="sort-btn" data-cat="criticism" type="button">Fair criticism</button><button class="sort-btn" data-cat="oversimplified" type="button">Oversimplified take</button>
+</div>
+<div aria-live="polite" class="sort-feedback">Communication growth here was hard-earned and life-changing.</div>
+</article><article class="sort-card" data-answer="oversimplified">
+<div class="sort-head"><span class="sort-no">6</span><p>If someone helped you, the success is not really yours.</p></div>
+<div aria-label="Choose label for statement 6" class="sort-actions" role="group">
+<button class="sort-btn" data-cat="resilience" type="button">Resilience move</button><button class="sort-btn" data-cat="criticism" type="button">Fair criticism</button><button class="sort-btn" data-cat="oversimplified" type="button">Oversimplified take</button>
+</div>
+<div aria-live="polite" class="sort-feedback">Real achievement can still include partnership and teaching.</div>
+</article></div>
+<div class="sort-toolbar">
+<button class="check-btn" id="checkSort" type="button">Check my thinking</button>
+<span class="status-chip" id="sortStatus">Not checked yet</span>
+</div>
+</section>
+<section class="section" id="decision">
+<h2>Choose the next move</h2>
+<p class="section-lead">You are presenting a historical figure to class. A simple inspirational version would be easy, but it leaves out the helper, the activism, and the harder truths. What is the most resilient next move?</p>
+<div class="scenario-grid"><button class="scenario-option" data-feedback="That makes the story easier to consume but less honest." type="button">Tell the shortest, cleanest version because audiences only need the feel-good part.</button><button class="scenario-option scenario-best" data-feedback="Best move. The fuller version respects the person more." type="button">Include the achievement, the key partner, and the wider purpose so the story stays human and accurate.</button><button class="scenario-option" data-feedback="Complexity can be taught carefully. Avoiding it teaches the wrong lesson too." type="button">Avoid the topic entirely because complicated stories are too risky to teach.</button></div>
+<div class="scenario-feedback" id="scenarioFeedback">Pick one response to see the lesson transfer.</div>
+</section>
+<section class="section" id="reflect">
+<h2>Discussion + transfer</h2>
+<div class="reflection-grid">
+<article class="prompt-card" data-block="middle"><h3>Middle-school prompts</h3><ul><li>Why do helpers matter in real success stories?</li><li>What is a voice besides spoken words?</li><li>Why is it better when a story tells more than one part of a person’s life?</li></ul></article>
+<article class="prompt-card" data-block="high"><h3>High-school prompts</h3><ul><li>Who benefits from telling Keller mainly as a miracle story?</li><li>What gets erased when disability history is turned into easy inspiration?</li><li>How can you admire a story like this without making disability itself the lesson?</li></ul></article>
+<article class="prompt-card"><h3>24-hour challenge</h3><div class="challenge-box">Take one story you already know and rewrite it so it includes the hidden helper, the wider mission, or the part adults usually leave out.</div></article>
+</div>
+<div class="reflection-grid" style="margin-top:1rem">
+<article class="prompt-card"><h3>One detail that makes this story more honest is…</h3><textarea placeholder="Write a few honest sentences..."></textarea></article>
+<article class="prompt-card"><h3>One kind of voice or advocacy that matters to me is…</h3><textarea placeholder="Write a few honest sentences..."></textarea></article>
+</div>
+</section>
+<section class="section" id="sources">
+<h2>Primary-source trail</h2>
+<p class="section-lead">These links are here so the lesson stays grounded in real history rather than turning into a simplified motivational speech.</p>
+<div class="source-card"><h3>Official sources and primary-source trails</h3><ul class="source-list"><li><a href="https://afb.org/about-afb/history/helen-keller/biography-and-chronology/biography" rel="noreferrer" target="_blank">American Foundation for the Blind: Helen Keller biography</a></li><li><a href="https://afb.org/about-afb/history/helen-keller/biography-and-chronology" rel="noreferrer" target="_blank">AFB: Biography and chronology hub</a></li><li><a href="https://afb.org/life-chronology" rel="noreferrer" target="_blank">AFB: Chronology of Helen Keller’s life</a></li><li><a href="https://afb.org/about-afb/history/helen-keller/helen-keller-archive" rel="noreferrer" target="_blank">Helen Keller Archive at AFB</a></li></ul></div>
+</section>
+</div>
+</main>
+<div class="bottom-dock">
+<div class="bottom-dock-inner">
+<a class="mini-btn" href="resilience_lessons_hub.html">Story hub</a>
+<a class="mini-btn" href="resilience_curriculum_master_hub.html">All lessons</a>
+<a class="mini-btn" href="resilience_next_level_blueprint.html">Next level plan</a>
+</div>
+</div>
+<div class="footer-note">These history lessons are designed to work as local HTML files. They save only simple progress and grade preference when the browser allows it.</div>
+<script>
+(function(){
+  const memoryStore = {};
+  const store = {
+    get(key){ try { return window.localStorage.getItem(key); } catch (err) { return Object.prototype.hasOwnProperty.call(memoryStore,key) ? memoryStore[key] : null; } },
+    set(key, value){ try { window.localStorage.setItem(key, value); } catch (err) { memoryStore[key] = String(value); } }
+  };
+  const GRADE_KEY = 'resilience-global-grade-v2';
+  const STATUS_PREFIX = 'resilience-lesson-status-v2:';
+  const pageId = (window.location.pathname.split('/').pop() || document.title || 'lesson').split('#')[0];
+  function preferredGrade(){
+    try { const param = new URLSearchParams(window.location.search).get('grade'); if(param === 'middle' || param === 'high') return param; } catch (err) {}
+    const stored = store.get(GRADE_KEY);
+    return stored === 'middle' || stored === 'high' ? stored : 'middle';
+  }
+  function decorateInternalLinks(grade){
+    if(grade !== 'middle' && grade !== 'high') return;
+    document.querySelectorAll('a[href]').forEach(link => {
+      const raw = link.getAttribute('href');
+      if(!raw || raw.startsWith('#') || /^https?:/i.test(raw) || /^mailto:/i.test(raw) || /^javascript:/i.test(raw)) return;
+      const parts = raw.split('#');
+      const baseAndQuery = parts[0];
+      const hash = parts[1] ? '#' + parts.slice(1).join('#') : '';
+      const qIndex = baseAndQuery.indexOf('?');
+      const base = qIndex >= 0 ? baseAndQuery.slice(0, qIndex) : baseAndQuery;
+      const query = qIndex >= 0 ? baseAndQuery.slice(qIndex + 1) : '';
+      if(!/\.html$/i.test(base)) return;
+      const params = new URLSearchParams(query);
+      params.set('grade', grade);
+      link.setAttribute('href', base + '?' + params.toString() + hash);
+    });
+  }
+  function setGrade(grade){
+    if(grade !== 'middle' && grade !== 'high') return;
+    store.set(GRADE_KEY, grade);
+    document.body.setAttribute('data-grade', grade);
+    document.querySelectorAll('[data-grade-choice]').forEach(btn => {
+      const active = btn.getAttribute('data-grade-choice') === grade;
+      btn.classList.toggle('active', active);
+      btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+    });
+    decorateInternalLinks(grade);
+  }
+  function initGrade(){
+    const grade = preferredGrade();
+    setGrade(grade);
+    document.querySelectorAll('[data-grade-choice]').forEach(btn => btn.addEventListener('click', () => setGrade(btn.getAttribute('data-grade-choice'))));
+  }
+  function updateProgressBar(){
+    const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = scrollable > 0 ? Math.min(100, Math.max(0, window.scrollY / scrollable * 100)) : 0;
+    const bar = document.getElementById('progressBar');
+    if(bar) bar.style.width = pct + '%';
+  }
+  function initSort(){
+    document.querySelectorAll('.sort-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const card = btn.closest('.sort-card');
+        card.querySelectorAll('.sort-btn').forEach(b => b.classList.remove('selected'));
+        btn.classList.add('selected');
+        card.dataset.selected = btn.dataset.cat;
+        card.classList.remove('is-correct','is-wrong');
+        card.classList.remove('graded');
+        const status = document.getElementById('sortStatus');
+        if(status) status.textContent = 'Selections updated';
+      });
+    });
+    const check = document.getElementById('checkSort');
+    if(check) check.addEventListener('click', () => {
+      let correct = 0;
+      const cards = Array.from(document.querySelectorAll('.sort-card'));
+      cards.forEach(card => {
+        const selected = card.dataset.selected || '';
+        const answer = card.dataset.answer || '';
+        card.classList.add('graded');
+        card.classList.toggle('is-correct', selected && selected === answer);
+        card.classList.toggle('is-wrong', !!selected && selected !== answer);
+        if(selected === answer) correct += 1;
+      });
+      const status = document.getElementById('sortStatus');
+      if(status) status.textContent = `${correct}/${cards.length} labels matched the lesson model`;
+      saveStatus();
+    });
+  }
+  function initScenario(){
+    const feedback = document.getElementById('scenarioFeedback');
+    document.querySelectorAll('.scenario-option').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.scenario-option').forEach(b => b.classList.remove('selected'));
+        btn.classList.add('selected');
+        if(feedback) feedback.textContent = btn.dataset.feedback || '';
+        saveStatus();
+      });
+    });
+  }
+  function computeStatus(){
+    const textareas = Array.from(document.querySelectorAll('textarea'));
+    const filled = textareas.filter(el => (el.value || '').trim().length > 0).length;
+    const cards = Array.from(document.querySelectorAll('.sort-card'));
+    const sortDone = cards.length > 0 && cards.every(card => card.classList.contains('graded') && card.dataset.selected === card.dataset.answer);
+    const scenarioDone = !!document.querySelector('.scenario-option.selected');
+    if(filled >= 2 && sortDone && scenarioDone) return 'complete';
+    if(filled > 0 || scenarioDone || document.querySelector('.sort-btn.selected')) return 'started';
+    return 'new';
+  }
+  function saveStatus(){ store.set(STATUS_PREFIX + pageId, computeStatus()); }
+  function resetLesson(){
+    document.querySelectorAll('textarea').forEach(el => el.value = '');
+    document.querySelectorAll('.sort-btn,.scenario-option').forEach(el => el.classList.remove('selected'));
+    document.querySelectorAll('.sort-card').forEach(card => { card.classList.remove('graded','is-correct','is-wrong'); delete card.dataset.selected; });
+    const status = document.getElementById('sortStatus'); if(status) status.textContent = 'Not checked yet';
+    const feedback = document.getElementById('scenarioFeedback'); if(feedback) feedback.textContent = 'Pick one response to see the lesson transfer.';
+    store.set(STATUS_PREFIX + pageId, 'new');
+  }
+  function initReset(){
+    const btn = document.getElementById('resetLesson');
+    if(btn) btn.addEventListener('click', resetLesson);
+  }
+  function init(){
+    initGrade();
+    initSort();
+    initScenario();
+    initReset();
+    updateProgressBar();
+    setTimeout(saveStatus, 80);
+    window.addEventListener('scroll', updateProgressBar, {passive:true});
+    document.addEventListener('input', () => setTimeout(saveStatus, 30), true);
+    document.addEventListener('click', () => setTimeout(saveStatus, 40), true);
+  }
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+</script>
+</body>
+</html>

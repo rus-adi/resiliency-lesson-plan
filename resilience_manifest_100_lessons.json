@@ -1,0 +1,832 @@
+[
+  {
+    "file": "lesson_approval_meter_connected.html",
+    "title": "Approval Meter",
+    "type": "skill",
+    "cluster": "Inner Lab",
+    "track": "middle",
+    "theme": "Inner Lab",
+    "subtitle": "Skill lesson · Inner Lab"
+  },
+  {
+    "file": "lesson_crowd_noise_filter_connected.html",
+    "title": "Crowd Noise Filter",
+    "type": "skill",
+    "cluster": "Inner Lab",
+    "track": "middle",
+    "theme": "Inner Lab",
+    "subtitle": "Skill lesson · Inner Lab"
+  },
+  {
+    "file": "lesson_difference_as_filter_connected.html",
+    "title": "Difference as a Filter",
+    "type": "skill",
+    "cluster": "Inner Lab",
+    "track": "middle",
+    "theme": "Inner Lab",
+    "subtitle": "Skill lesson · Inner Lab"
+  },
+  {
+    "file": "lesson_dont_take_the_bait_connected.html",
+    "title": "Don’t Take the Bait",
+    "type": "skill",
+    "cluster": "Inner Lab",
+    "track": "middle",
+    "theme": "Inner Lab",
+    "subtitle": "Skill lesson · Inner Lab"
+  },
+  {
+    "file": "lesson_rejection_not_erasure_connected.html",
+    "title": "Rejection Is Not Erasure",
+    "type": "skill",
+    "cluster": "Inner Lab",
+    "track": "bridge",
+    "theme": "Inner Lab",
+    "subtitle": "Skill lesson · Inner Lab"
+  },
+  {
+    "file": "lesson_main_quest_vs_side_quest_connected.html",
+    "title": "Main Quest vs Side Quest",
+    "type": "skill",
+    "cluster": "Inner Lab",
+    "track": "high",
+    "theme": "Inner Lab",
+    "subtitle": "Skill lesson · Inner Lab"
+  },
+  {
+    "file": "lesson_awkwardness_reps_connected.html",
+    "title": "Awkwardness Reps",
+    "type": "skill",
+    "cluster": "Inner Lab",
+    "track": "middle",
+    "theme": "Inner Lab",
+    "subtitle": "Skill lesson · Inner Lab"
+  },
+  {
+    "file": "lesson_disagree_without_disappearing_connected.html",
+    "title": "Disagree Without Disappearing",
+    "type": "skill",
+    "cluster": "Inner Lab",
+    "track": "bridge",
+    "theme": "Inner Lab",
+    "subtitle": "Skill lesson · Inner Lab"
+  },
+  {
+    "file": "lesson_boundary_boss_fight_connected.html",
+    "title": "Boundary Boss Fight",
+    "type": "skill",
+    "cluster": "Inner Lab",
+    "track": "bridge",
+    "theme": "Inner Lab",
+    "subtitle": "Skill lesson · Inner Lab"
+  },
+  {
+    "file": "lesson_resilience_arcade_capstone_connected.html",
+    "title": "Resilience Arcade",
+    "type": "skill",
+    "cluster": "Inner Lab",
+    "track": "high",
+    "theme": "Inner Lab",
+    "subtitle": "Skill lesson · Inner Lab"
+  },
+  {
+    "file": "lesson_anchor_npc_connected.html",
+    "title": "Anchor NPC",
+    "type": "skill",
+    "cluster": "Foundations Lab",
+    "track": "middle",
+    "theme": "Foundations Lab",
+    "subtitle": "Skill lesson · Foundations Lab"
+  },
+  {
+    "file": "lesson_belonging_bingo_connected.html",
+    "title": "Belonging Bingo",
+    "type": "skill",
+    "cluster": "Foundations Lab",
+    "track": "middle",
+    "theme": "Foundations Lab",
+    "subtitle": "Skill lesson · Foundations Lab"
+  },
+  {
+    "file": "lesson_reset_routine_builder_connected.html",
+    "title": "Reset Routine Builder",
+    "type": "skill",
+    "cluster": "Foundations Lab",
+    "track": "middle",
+    "theme": "Foundations Lab",
+    "subtitle": "Skill lesson · Foundations Lab"
+  },
+  {
+    "file": "lesson_body_alarm_decoder_connected.html",
+    "title": "Body Alarm Decoder",
+    "type": "skill",
+    "cluster": "Foundations Lab",
+    "track": "middle",
+    "theme": "Foundations Lab",
+    "subtitle": "Skill lesson · Foundations Lab"
+  },
+  {
+    "file": "lesson_name_it_to_tame_it_arena_connected.html",
+    "title": "Name It to Tame It Arena",
+    "type": "skill",
+    "cluster": "Foundations Lab",
+    "track": "middle",
+    "theme": "Foundations Lab",
+    "subtitle": "Skill lesson · Foundations Lab"
+  },
+  {
+    "file": "lesson_next_best_step_machine_connected.html",
+    "title": "Next Best Step Machine",
+    "type": "skill",
+    "cluster": "Foundations Lab",
+    "track": "bridge",
+    "theme": "Foundations Lab",
+    "subtitle": "Skill lesson · Foundations Lab"
+  },
+  {
+    "file": "lesson_purpose_compass_cards_connected.html",
+    "title": "Purpose Compass Cards",
+    "type": "skill",
+    "cluster": "Foundations Lab",
+    "track": "bridge",
+    "theme": "Foundations Lab",
+    "subtitle": "Skill lesson · Foundations Lab"
+  },
+  {
+    "file": "lesson_gratitude_noticing_quest_connected.html",
+    "title": "Gratitude Noticing Quest",
+    "type": "skill",
+    "cluster": "Foundations Lab",
+    "track": "middle",
+    "theme": "Foundations Lab",
+    "subtitle": "Skill lesson · Foundations Lab"
+  },
+  {
+    "file": "lesson_yet_quest_connected.html",
+    "title": "Yet Quest",
+    "type": "skill",
+    "cluster": "Foundations Lab",
+    "track": "middle",
+    "theme": "Foundations Lab",
+    "subtitle": "Skill lesson · Foundations Lab"
+  },
+  {
+    "file": "lesson_help_ladder_connected.html",
+    "title": "Help Ladder",
+    "type": "skill",
+    "cluster": "Foundations Lab",
+    "track": "middle",
+    "theme": "Foundations Lab",
+    "subtitle": "Skill lesson · Foundations Lab"
+  },
+  {
+    "file": "lesson_like_count_vs_real_worth_connected.html",
+    "title": "Like Count vs Real Worth",
+    "type": "skill",
+    "cluster": "Momentum Lab",
+    "track": "middle",
+    "theme": "Momentum Lab",
+    "subtitle": "Skill lesson · Momentum Lab"
+  },
+  {
+    "file": "lesson_self_scoreboard_connected.html",
+    "title": "Self-Scoreboard",
+    "type": "skill",
+    "cluster": "Momentum Lab",
+    "track": "bridge",
+    "theme": "Momentum Lab",
+    "subtitle": "Skill lesson · Momentum Lab"
+  },
+  {
+    "file": "lesson_reframe_remix_connected.html",
+    "title": "Reframe Remix",
+    "type": "skill",
+    "cluster": "Momentum Lab",
+    "track": "bridge",
+    "theme": "Momentum Lab",
+    "subtitle": "Skill lesson · Momentum Lab"
+  },
+  {
+    "file": "lesson_control_panel_connected.html",
+    "title": "Control Panel",
+    "type": "skill",
+    "cluster": "Momentum Lab",
+    "track": "bridge",
+    "theme": "Momentum Lab",
+    "subtitle": "Skill lesson · Momentum Lab"
+  },
+  {
+    "file": "lesson_not_broken_connected.html",
+    "title": "Not Broken",
+    "type": "skill",
+    "cluster": "Momentum Lab",
+    "track": "bridge",
+    "theme": "Momentum Lab",
+    "subtitle": "Skill lesson · Momentum Lab"
+  },
+  {
+    "file": "lesson_ask_anyway_connected.html",
+    "title": "Ask Anyway",
+    "type": "skill",
+    "cluster": "Momentum Lab",
+    "track": "middle",
+    "theme": "Momentum Lab",
+    "subtitle": "Skill lesson · Momentum Lab"
+  },
+  {
+    "file": "lesson_group_chat_repair_mission_connected.html",
+    "title": "Group Chat Repair Mission",
+    "type": "skill",
+    "cluster": "Momentum Lab",
+    "track": "bridge",
+    "theme": "Momentum Lab",
+    "subtitle": "Skill lesson · Momentum Lab"
+  },
+  {
+    "file": "lesson_future_self_message_connected.html",
+    "title": "Future Self Message",
+    "type": "skill",
+    "cluster": "Momentum Lab",
+    "track": "high",
+    "theme": "Momentum Lab",
+    "subtitle": "Skill lesson · Momentum Lab"
+  },
+  {
+    "file": "lesson_courage_ladder_connected.html",
+    "title": "Courage Ladder",
+    "type": "skill",
+    "cluster": "Momentum Lab",
+    "track": "high",
+    "theme": "Momentum Lab",
+    "subtitle": "Skill lesson · Momentum Lab"
+  },
+  {
+    "file": "lesson_relapse_isnt_failure_connected.html",
+    "title": "Relapse Isn’t Failure",
+    "type": "skill",
+    "cluster": "Momentum Lab",
+    "track": "high",
+    "theme": "Momentum Lab",
+    "subtitle": "Skill lesson · Momentum Lab"
+  },
+  {
+    "file": "lesson_hollow_knight_connected.html",
+    "title": "Resiliency Quest",
+    "type": "story",
+    "theme": "Gaming & Creators",
+    "track": "middle",
+    "subtitle": "Story lesson · Gaming & Creators"
+  },
+  {
+    "file": "lesson_among_us_connected.html",
+    "title": "Emergency Meeting",
+    "type": "story",
+    "theme": "Gaming & Creators",
+    "track": "middle",
+    "subtitle": "Story lesson · Gaming & Creators"
+  },
+  {
+    "file": "lesson_stardew_valley_connected.html",
+    "title": "Resilience Garden",
+    "type": "story",
+    "theme": "Gaming & Creators",
+    "track": "middle",
+    "subtitle": "Story lesson · Gaming & Creators"
+  },
+  {
+    "file": "lesson_wright_brothers_connected.html",
+    "title": "Wright Brothers — Test, Revise, Fly",
+    "type": "story",
+    "theme": "Science & Invention",
+    "track": "high",
+    "subtitle": "Story lesson · Science & Invention"
+  },
+  {
+    "file": "lesson_bessie_coleman_connected.html",
+    "title": "Bessie Coleman — Build Another Route",
+    "type": "story",
+    "theme": "Justice & Rights",
+    "track": "middle",
+    "subtitle": "Story lesson · Justice & Rights"
+  },
+  {
+    "file": "lesson_marie_curie_connected.html",
+    "title": "Marie Curie — Curiosity With a Cost",
+    "type": "story",
+    "theme": "Science & Invention",
+    "track": "high",
+    "subtitle": "Story lesson · Science & Invention"
+  },
+  {
+    "file": "lesson_jackie_robinson_connected.html",
+    "title": "Jackie Robinson — Courage Under Pressure",
+    "type": "story",
+    "theme": "Justice & Rights",
+    "track": "bridge",
+    "subtitle": "Story lesson · Justice & Rights"
+  },
+  {
+    "file": "lesson_katherine_johnson_connected.html",
+    "title": "Katherine Johnson — The Math Behind the Mission",
+    "type": "story",
+    "theme": "Science & Invention",
+    "track": "bridge",
+    "subtitle": "Story lesson · Science & Invention"
+  },
+  {
+    "file": "lesson_temple_grandin_connected.html",
+    "title": "Temple Grandin — Design Around Difference",
+    "type": "story",
+    "theme": "Access & Design",
+    "track": "middle",
+    "subtitle": "Story lesson · Access & Design"
+  },
+  {
+    "file": "lesson_wilma_rudolph_connected.html",
+    "title": "Wilma Rudolph — Sprint After the Brace",
+    "type": "story",
+    "theme": "Sport & Performance",
+    "track": "middle",
+    "subtitle": "Story lesson · Sport & Performance"
+  },
+  {
+    "file": "lesson_helen_keller_connected.html",
+    "title": "Helen Keller — Beyond the Miracle Story",
+    "type": "story",
+    "theme": "Access & Design",
+    "track": "bridge",
+    "subtitle": "Story lesson · Access & Design"
+  },
+  {
+    "file": "lesson_katalin_kariko_connected.html",
+    "title": "Katalin Karikó — Stay With the Long Idea",
+    "type": "story",
+    "theme": "Science & Invention",
+    "track": "high",
+    "subtitle": "Story lesson · Science & Invention"
+  },
+  {
+    "file": "lesson_frida_kahlo_connected.html",
+    "title": "Frida Kahlo — Rebuild and Paint Anyway",
+    "type": "story",
+    "theme": "Arts & Voice",
+    "track": "bridge",
+    "subtitle": "Story lesson · Arts & Voice"
+  },
+  {
+    "file": "lesson_malala_yousafzai_connected.html",
+    "title": "Malala Yousafzai — Learn and Speak Anyway",
+    "type": "story",
+    "theme": "Justice & Rights",
+    "track": "middle",
+    "subtitle": "Story lesson · Justice & Rights"
+  },
+  {
+    "file": "lesson_jose_hernandez_connected.html",
+    "title": "José Hernández — The 12th Try Still Counts",
+    "type": "story",
+    "theme": "Exploration & Leadership",
+    "track": "bridge",
+    "subtitle": "Story lesson · Exploration & Leadership"
+  },
+  {
+    "file": "lesson_simone_biles_connected.html",
+    "title": "Simone Biles — Boundaries Are Not Quitting",
+    "type": "story",
+    "theme": "Sport & Performance",
+    "track": "bridge",
+    "subtitle": "Story lesson · Sport & Performance"
+  },
+  {
+    "file": "lesson_misty_copeland_connected.html",
+    "title": "Misty Copeland — Start Late, Claim the Room",
+    "type": "story",
+    "theme": "Sport & Performance",
+    "track": "bridge",
+    "subtitle": "Story lesson · Sport & Performance"
+  },
+  {
+    "file": "lesson_octavia_butler_connected.html",
+    "title": "Octavia E. Butler — Write Before Dawn",
+    "type": "story",
+    "theme": "Arts & Voice",
+    "track": "bridge",
+    "subtitle": "Story lesson · Arts & Voice"
+  },
+  {
+    "file": "lesson_harriet_tubman_connected.html",
+    "title": "Harriet Tubman — Return Again, Bring Others",
+    "type": "story",
+    "theme": "Justice & Rights",
+    "track": "middle",
+    "subtitle": "Story lesson · Justice & Rights"
+  },
+  {
+    "file": "lesson_mae_jemison_connected.html",
+    "title": "Mae Jemison — Bring Your Whole Brain",
+    "type": "story",
+    "theme": "Science & Invention",
+    "track": "middle",
+    "subtitle": "Story lesson · Science & Invention"
+  },
+  {
+    "file": "lesson_madam_cj_walker_connected.html",
+    "title": "Madam C.J. Walker — Build the Door and Train the Team",
+    "type": "story",
+    "theme": "Enterprise & Leadership",
+    "track": "bridge",
+    "subtitle": "Story lesson · Enterprise & Leadership"
+  },
+  {
+    "file": "lesson_jane_goodall_connected.html",
+    "title": "Jane Goodall — Watch Longer, Change the Story",
+    "type": "story",
+    "theme": "Earth & Environment",
+    "track": "middle",
+    "subtitle": "Story lesson · Earth & Environment"
+  },
+  {
+    "file": "lesson_ernest_shackleton_connected.html",
+    "title": "Ernest Shackleton — Lead Calm Through the Ice",
+    "type": "story",
+    "theme": "Exploration & Leadership",
+    "track": "high",
+    "subtitle": "Story lesson · Exploration & Leadership"
+  },
+  {
+    "file": "lesson_ruby_bridges_connected.html",
+    "title": "Ruby Bridges — Walk Through the Noise",
+    "type": "story",
+    "theme": "Justice & Rights",
+    "track": "middle",
+    "subtitle": "Story lesson · Justice & Rights"
+  },
+  {
+    "file": "lesson_claudette_colvin_connected.html",
+    "title": "Claudette Colvin — Courage Before the Famous Version",
+    "type": "story",
+    "theme": "Justice & Rights",
+    "track": "high",
+    "subtitle": "Story lesson · Justice & Rights"
+  },
+  {
+    "file": "lesson_louis_braille_connected.html",
+    "title": "Louis Braille — Build the Tool You Need",
+    "type": "story",
+    "theme": "Access & Design",
+    "track": "middle",
+    "subtitle": "Story lesson · Access & Design"
+  },
+  {
+    "file": "lesson_stephen_hawking_connected.html",
+    "title": "Stephen Hawking — Think Beyond the Prediction",
+    "type": "story",
+    "theme": "Science & Invention",
+    "track": "high",
+    "subtitle": "Story lesson · Science & Invention"
+  },
+  {
+    "file": "lesson_lewis_latimer_connected.html",
+    "title": "Lewis Latimer — Improve What Everyone Else Uses",
+    "type": "story",
+    "theme": "Science & Invention",
+    "track": "bridge",
+    "subtitle": "Story lesson · Science & Invention"
+  },
+  {
+    "file": "lesson_wangari_maathai_connected.html",
+    "title": "Wangari Maathai — Plant What They Mocked",
+    "type": "story",
+    "theme": "Earth & Environment",
+    "track": "bridge",
+    "subtitle": "Story lesson · Earth & Environment"
+  },
+  {
+    "file": "lesson_rosalind_franklin_connected.html",
+    "title": "Rosalind Franklin — Hold to the Evidence",
+    "type": "story",
+    "theme": "Science & Invention",
+    "track": "high",
+    "subtitle": "Story lesson · Science & Invention"
+  },
+  {
+    "file": "lesson_althea_gibson_connected.html",
+    "title": "Althea Gibson — Win Before the Welcome",
+    "type": "story",
+    "theme": "Sport & Performance",
+    "track": "middle",
+    "subtitle": "Story lesson · Sport & Performance"
+  },
+  {
+    "file": "lesson_chien_shiung_wu_connected.html",
+    "title": "Chien-Shiung Wu — Prove It, Even If the Credit Travels",
+    "type": "story",
+    "theme": "Science & Invention",
+    "track": "high",
+    "subtitle": "Story lesson · Science & Invention"
+  },
+  {
+    "file": "lesson_raye_montague_connected.html",
+    "title": "Raye Montague — Code the Ship They Said You Couldn’t",
+    "type": "story",
+    "theme": "Science & Invention",
+    "track": "high",
+    "subtitle": "Story lesson · Science & Invention"
+  },
+  {
+    "file": "lesson_ida_b_wells_connected.html",
+    "title": "Ida B. Wells — Print the Truth Anyway",
+    "type": "story",
+    "theme": "Justice & Rights",
+    "track": "high",
+    "subtitle": "Story lesson · Justice & Rights"
+  },
+  {
+    "file": "lesson_billie_jean_king_connected.html",
+    "title": "Billie Jean King — Take the Match, Change the Rules",
+    "type": "story",
+    "theme": "Sport & Performance",
+    "track": "high",
+    "subtitle": "Story lesson · Sport & Performance"
+  },
+  {
+    "file": "lesson_hedy_lamarr_connected.html",
+    "title": "Hedy Lamarr — More Than the Label",
+    "type": "story",
+    "theme": "Science & Invention",
+    "track": "high",
+    "subtitle": "Story lesson · Science & Invention"
+  },
+  {
+    "file": "lesson_rachel_carson_connected.html",
+    "title": "Rachel Carson — Write the Warning Anyway",
+    "type": "story",
+    "theme": "Earth & Environment",
+    "track": "high",
+    "subtitle": "Story lesson · Earth & Environment"
+  },
+  {
+    "file": "lesson_john_lewis_connected.html",
+    "title": "John Lewis — Cross the Bridge Again",
+    "type": "story",
+    "theme": "Justice & Rights",
+    "track": "high",
+    "subtitle": "Story lesson · Justice & Rights"
+  },
+  {
+    "file": "lesson_ada_lovelace_connected.html",
+    "title": "Ada Lovelace — Imagine the Machine Before It Exists",
+    "type": "story",
+    "theme": "Science & Invention",
+    "track": "bridge",
+    "subtitle": "Resilience sometimes looks like holding onto an idea before the world has built the tools to prove you right."
+  },
+  {
+    "file": "lesson_sally_ride_connected.html",
+    "title": "Sally Ride — Stay Curious, Ignore the Small Box",
+    "type": "story",
+    "theme": "Science, Space & Leadership",
+    "track": "middle",
+    "subtitle": "Resilience is not only surviving pressure. It is refusing to shrink yourself to fit someone else’s tiny expectations."
+  },
+  {
+    "file": "lesson_ellen_ochoa_connected.html",
+    "title": "Ellen Ochoa — Engineer the Path, Then Lead It",
+    "type": "story",
+    "theme": "Science, Space & Leadership",
+    "track": "middle",
+    "subtitle": "Sometimes resilience is not dramatic at all. It is years of quiet preparation that finally opens a door."
+  },
+  {
+    "file": "lesson_grace_hopper_connected.html",
+    "title": "Grace Hopper — Debug the Rule, Then Rewrite It",
+    "type": "story",
+    "theme": "Science & Invention",
+    "track": "bridge",
+    "subtitle": "Resilience is not only enduring bad systems. Sometimes it is having the nerve to improve them."
+  },
+  {
+    "file": "lesson_barbara_mcclintock_connected.html",
+    "title": "Barbara McClintock — See the Pattern No One Wanted Yet",
+    "type": "story",
+    "theme": "Science & Invention",
+    "track": "high",
+    "subtitle": "Resilience can mean staying faithful to careful evidence even when the room is not ready for what it implies."
+  },
+  {
+    "file": "lesson_tu_youyou_connected.html",
+    "title": "Tu Youyou — Search the Old Text, Test the New Cure",
+    "type": "story",
+    "theme": "Science & Invention",
+    "track": "bridge",
+    "subtitle": "Resilience is often a blend of openness and rigor: look widely for answers, then test carefully until something truly helps."
+  },
+  {
+    "file": "lesson_jonas_salk_connected.html",
+    "title": "Jonas Salk — Share the Cure, Skip the Patent",
+    "type": "story",
+    "theme": "Science, Ethics & Service",
+    "track": "bridge",
+    "subtitle": "Resilience grows stronger when the mission is bigger than personal credit."
+  },
+  {
+    "file": "lesson_frederick_douglass_connected.html",
+    "title": "Frederick Douglass — Learn in Secret, Speak in Public",
+    "type": "story",
+    "theme": "Justice & Rights",
+    "track": "bridge",
+    "subtitle": "Resilience is not passive endurance. It can be the active work of building your mind even when systems are designed to keep you small."
+  },
+  {
+    "file": "lesson_sojourner_truth_connected.html",
+    "title": "Sojourner Truth — Tell the Truth in the Room",
+    "type": "story",
+    "theme": "Justice & Rights",
+    "track": "bridge",
+    "subtitle": "Some resilience is quiet recovery. Some resilience is the brave choice to tell the truth where it will make people uncomfortable."
+  },
+  {
+    "file": "lesson_dolores_huerta_connected.html",
+    "title": "Dolores Huerta — Organize the Long Win",
+    "type": "story",
+    "theme": "Justice & Rights",
+    "track": "bridge",
+    "subtitle": "Resilience is not only personal grit. It is also the ability to keep organizing when change takes far longer than one speech or one march."
+  },
+  {
+    "file": "lesson_cesar_chavez_connected.html",
+    "title": "César Chávez — Keep the Line, Change the Conditions",
+    "type": "story",
+    "theme": "Justice & Rights",
+    "track": "bridge",
+    "subtitle": "Resilience can be loud, but it can also be organized discipline repeated over time for a larger cause."
+  },
+  {
+    "file": "lesson_bayard_rustin_connected.html",
+    "title": "Bayard Rustin — Do the Work Even When the Credit Moves",
+    "type": "story",
+    "theme": "Justice & Rights",
+    "track": "high",
+    "subtitle": "Resilience sometimes means continuing the work even when recognition, safety, or credit do not land where they should."
+  },
+  {
+    "file": "lesson_fannie_lou_hamer_connected.html",
+    "title": "Fannie Lou Hamer — Turn Pain Into Power",
+    "type": "story",
+    "theme": "Justice & Rights",
+    "track": "high",
+    "subtitle": "Resilience is not pretending that pain did not happen. It is refusing to let pain have the last word about your purpose."
+  },
+  {
+    "file": "lesson_maya_angelou_connected.html",
+    "title": "Maya Angelou — Make Art Out of the Hard Parts",
+    "type": "story",
+    "theme": "Arts & Voice",
+    "track": "bridge",
+    "subtitle": "Resilience can become visible when people transform hard experience into language, art, and voice that helps others breathe too."
+  },
+  {
+    "file": "lesson_arthur_ashe_connected.html",
+    "title": "Arthur Ashe — Compete With Principle",
+    "type": "story",
+    "theme": "Sport & Performance",
+    "track": "middle",
+    "subtitle": "Resilience is stronger when achievement and character are not fighting each other."
+  },
+  {
+    "file": "lesson_jim_abbott_connected.html",
+    "title": "Jim Abbott — Play the Game They Doubted You Could Play",
+    "type": "story",
+    "theme": "Sport & Performance",
+    "track": "middle",
+    "subtitle": "Resilience is not pretending differences do not exist. It is building a way to move powerfully with the body and reality you actually have."
+  },
+  {
+    "file": "lesson_jesse_owens_connected.html",
+    "title": "Jesse Owens — Run Through the Propaganda",
+    "type": "story",
+    "theme": "Sport & Performance",
+    "track": "bridge",
+    "subtitle": "Resilience can include excellence under pressure — while also refusing the fake stories other people attach to that excellence."
+  },
+  {
+    "file": "lesson_gertrude_ederle_connected.html",
+    "title": "Gertrude Ederle — Swim Past What They Called Impossible",
+    "type": "story",
+    "theme": "Sport & Performance",
+    "track": "middle",
+    "subtitle": "Sometimes resilience starts with refusing to inherit someone else’s small imagination for your life."
+  },
+  {
+    "file": "lesson_amelia_earhart_connected.html",
+    "title": "Amelia Earhart — Fly Far, Question the Myth",
+    "type": "story",
+    "theme": "Exploration & Leadership",
+    "track": "high",
+    "subtitle": "Resilience stories get stronger when we admire courage and still question the myth-making around it."
+  },
+  {
+    "file": "lesson_patricia_bath_connected.html",
+    "title": "Patricia Bath — Build the Tool That Opens Access",
+    "type": "story",
+    "theme": "Science, Medicine & Access",
+    "track": "bridge",
+    "subtitle": "Resilience becomes even stronger when it is tied to who gets left out and how a better design can widen access."
+  },
+  {
+    "file": "lesson_judith_heumann_connected.html",
+    "title": "Judith Heumann — Demand the Ramp, Then the Rights",
+    "type": "story",
+    "theme": "Access & Design",
+    "track": "high",
+    "subtitle": "Resilience is powerful, but it gets misused when people expect individuals to adapt forever to barriers that should be removed."
+  },
+  {
+    "file": "lesson_ed_roberts_connected.html",
+    "title": "Ed Roberts — Design Independence Into the System",
+    "type": "story",
+    "theme": "Access & Design",
+    "track": "high",
+    "subtitle": "Resilience gets deeper when people use their own experience of difficulty to redesign systems for broader freedom."
+  },
+  {
+    "file": "lesson_george_washington_carver_connected.html",
+    "title": "George Washington Carver — Turn Scarcity Into Method",
+    "type": "story",
+    "theme": "Science & Invention",
+    "track": "middle",
+    "subtitle": "Resilience often grows when scarcity teaches you to observe carefully, improvise honestly, and keep working with what you have."
+  },
+  {
+    "file": "lesson_stephanie_kwolek_connected.html",
+    "title": "Stephanie Kwolek — Notice the Strange Result",
+    "type": "story",
+    "theme": "Science & Invention",
+    "track": "bridge",
+    "subtitle": "Resilience in science is not only surviving failure. It is also staying alert when a strange result is trying to teach you something."
+  },
+  {
+    "file": "lesson_tim_berners_lee_connected.html",
+    "title": "Tim Berners-Lee — Keep the Web Open",
+    "type": "story",
+    "theme": "Technology & Service",
+    "track": "bridge",
+    "subtitle": "Resilience in technology is not only about creating something powerful. It is also about protecting the values that let many people benefit from it."
+  },
+  {
+    "file": "lesson_alan_turing_connected.html",
+    "title": "Alan Turing — Think Past the Rulebook",
+    "type": "story",
+    "theme": "Science, Logic & Justice",
+    "track": "high",
+    "subtitle": "Some stories belong in a resilience curriculum because they force a harder question: what if the system attacking someone is the problem, not their lack of strength?"
+  },
+  {
+    "file": "lesson_nellie_bly_connected.html",
+    "title": "Nellie Bly — Report From the Inside",
+    "type": "story",
+    "theme": "Voice, Media & Courage",
+    "track": "bridge",
+    "subtitle": "Resilience can mean moving toward the truth even when comfort, politeness, or reputation would prefer distance."
+  },
+  {
+    "file": "lesson_katherine_switzer_connected.html",
+    "title": "Katherine Switzer — Run Through the Pushback",
+    "type": "story",
+    "theme": "Sport & Performance",
+    "track": "middle",
+    "subtitle": "Resilience becomes unforgettable when it is tested in public and still chooses motion over retreat."
+  },
+  {
+    "file": "lesson_nelson_mandela_connected.html",
+    "title": "Nelson Mandela — Hold the Idea Through the Cell",
+    "type": "story",
+    "theme": "Justice, Leadership & Reconciliation",
+    "track": "high",
+    "subtitle": "Some resilience stories matter because they ask students to imagine patience on a scale far larger than one school year or one hard season."
+  },
+  {
+    "file": "lesson_apj_abdul_kalam_connected.html",
+    "title": "A.P.J. Abdul Kalam — Launch After Failure",
+    "type": "story",
+    "theme": "Science, Leadership & Growth",
+    "track": "bridge",
+    "subtitle": "Resilience is most teachable when students can see what comes after the miss, not just the pride of the later hit."
+  },
+  {
+    "file": "lesson_maria_tallchief_connected.html",
+    "title": "Maria Tallchief — Dance Past the Gatekeepers",
+    "type": "story",
+    "theme": "Arts & Voice",
+    "track": "middle",
+    "subtitle": "Resilience gets more powerful when students see examples of excellence that did not require a person to erase where they came from."
+  },
+  {
+    "file": "lesson_sylvia_earle_connected.html",
+    "title": "Sylvia Earle — Go Deeper, Keep Warning",
+    "type": "story",
+    "theme": "Earth & Environment",
+    "track": "bridge",
+    "subtitle": "Resilience can be scientific, adventurous, and civic at the same time: study the world deeply and refuse to stay quiet about what it needs."
+  }
+]

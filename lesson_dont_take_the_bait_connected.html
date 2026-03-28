@@ -1,0 +1,1381 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Don’t Take the Bait | 5. Resiliency Lesson Plan</title>
+<style>
+    :root{
+      --bg:#261014;
+      --bg2:#5a1f2f;
+      --card:#34131b;
+      --ink:#fff6f7;
+      --muted:#f5d3d8;
+      --line:rgba(255,255,255,.14);
+      --accent:#ff7e5f;
+      --accent2:#ffd166;
+      --accent3:#ff5c8a;
+      --good:#a7e8b6;
+      --warn:#ffd880;
+      --bad:#ff9a91;
+      --deep:rgba(90,31,47,1);
+      --glow1:rgba(255,126,95,0.22);
+      --glow2:rgba(255,209,102,0.18);
+      --glow3:rgba(255,92,138,0.16);
+      --goodwash:rgba(167,232,182,0.16);
+      --warnwash:rgba(255,216,128,0.16);
+      --badwash:rgba(255,154,145,0.16);
+      --shadow:0 18px 44px rgba(0,0,0,.22);
+      --radius:24px;
+      --max:1120px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      color:var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height:1.58;
+      background:
+        radial-gradient(circle at top right, var(--glow1), transparent 26%),
+        radial-gradient(circle at top left, var(--glow2), transparent 22%),
+        linear-gradient(180deg, var(--bg), var(--bg2) 34%, var(--deep) 100%);
+      padding-bottom:96px;
+    }
+    a{color:inherit}
+    img,svg{display:block; max-width:100%}
+    [data-block]{display:none}
+    body[data-grade="middle"] [data-block="middle"]{display:block}
+    body[data-grade="high"] [data-block="high"]{display:block}
+
+    .progress-shell{
+      position:fixed;
+      inset:0 0 auto 0;
+      z-index:1100;
+      height:7px;
+      background:rgba(255,255,255,.08);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+    .progress-bar{
+      width:0%;
+      height:100%;
+      background:linear-gradient(90deg, var(--accent), var(--accent2), var(--accent3));
+      transition:width .25s ease;
+    }
+    .progress-chip{
+      position:fixed;
+      top:14px;
+      right:14px;
+      z-index:1101;
+      padding:.46rem .84rem;
+      border-radius:999px;
+      background:rgba(14,24,36,.78);
+      border:1px solid var(--line);
+      color:var(--ink);
+      font-weight:800;
+      font-size:.92rem;
+      box-shadow:var(--shadow);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+
+    .hero{
+      position:relative;
+      overflow:hidden;
+      padding:84px 18px 72px;
+      min-height:70vh;
+      display:flex;
+      align-items:flex-end;
+    }
+    .hero::before{
+      content:"";
+      position:absolute;
+      inset:0;
+      background:
+        radial-gradient(circle at 78% 28%, var(--glow2), transparent 18%),
+        radial-gradient(circle at 18% 24%, var(--glow3), transparent 18%);
+      pointer-events:none;
+      opacity:.9;
+    }
+    .hero::after{
+      content:"";
+      position:absolute;
+      inset:auto 0 -42px 0;
+      height:120px;
+      background:linear-gradient(180deg, rgba(0,0,0,0), var(--deep));
+      pointer-events:none;
+    }
+    .hero-inner{
+      width:min(var(--max), 100%);
+      margin:0 auto;
+      position:relative;
+      z-index:1;
+      display:grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap:20px;
+      align-items:end;
+    }
+    .eyebrow{
+      display:inline-flex;
+      align-items:center;
+      gap:.55rem;
+      padding:.46rem .82rem;
+      border-radius:999px;
+      background:rgba(255,255,255,.10);
+      border:1px solid var(--line);
+      color:var(--ink);
+      font-size:.92rem;
+      font-weight:800;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+    .eyebrow::before{
+      content:"";
+      width:.72rem;
+      height:.72rem;
+      border-radius:999px;
+      background:linear-gradient(135deg, var(--accent), var(--accent2));
+      box-shadow:0 0 16px rgba(255,255,255,.16);
+    }
+    h1{
+      margin:.95rem 0 .55rem;
+      font-size:clamp(2.7rem, 8vw, 5rem);
+      line-height:1.01;
+      letter-spacing:-.03em;
+      max-width:11ch;
+    }
+    .hero p{
+      margin:0;
+      max-width:760px;
+      font-size:clamp(1.04rem, 2.4vw, 1.2rem);
+      color:var(--muted);
+    }
+    .hero-actions{
+      margin-top:1.15rem;
+      display:flex;
+      gap:.72rem;
+      flex-wrap:wrap;
+    }
+    .btn, button.btn{
+      appearance:none;
+      border:0;
+      cursor:pointer;
+      min-height:50px;
+      padding:.94rem 1.08rem;
+      border-radius:999px;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:.5rem;
+      text-decoration:none;
+      font-weight:800;
+      font-size:.97rem;
+      transition:transform .15s ease, box-shadow .18s ease, background .18s ease, color .18s ease;
+    }
+    .btn:hover, button.btn:hover{transform:translateY(-1px)}
+    .btn-primary{
+      color:#09131d;
+      background:linear-gradient(135deg, var(--accent), var(--accent2));
+      box-shadow:0 14px 32px rgba(0,0,0,.12);
+    }
+    .btn-secondary{
+      color:var(--ink);
+      background:rgba(255,255,255,.08);
+      border:1px solid var(--line);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+    .hero-callout{
+      margin-top:1rem;
+      max-width:780px;
+      padding:1rem 1.08rem;
+      border-radius:18px;
+      background:linear-gradient(135deg, rgba(255,255,255,.10), rgba(255,255,255,.05));
+      border:1px solid var(--line);
+      color:var(--ink);
+      font-weight:800;
+      box-shadow:var(--shadow);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+    .hero-tags{
+      margin-top:1rem;
+      display:flex;
+      flex-wrap:wrap;
+      gap:.52rem;
+    }
+    .hero-tags span{
+      padding:.52rem .8rem;
+      border-radius:999px;
+      background:rgba(255,255,255,.08);
+      border:1px solid var(--line);
+      color:var(--ink);
+      font-size:.88rem;
+      font-weight:800;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+    .hero-art{
+      align-self:center;
+      justify-self:end;
+      width:min(100%, 360px);
+      aspect-ratio:1 / 1;
+      border-radius:32px;
+      border:1px solid var(--line);
+      background:
+        radial-gradient(circle at 30% 30%, var(--glow2), transparent 18%),
+        radial-gradient(circle at 72% 72%, var(--glow3), transparent 18%),
+        linear-gradient(180deg, rgba(255,255,255,.10), rgba(255,255,255,.04));
+      box-shadow:var(--shadow);
+      padding:24px;
+      display:flex;
+      flex-direction:column;
+      justify-content:space-between;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+    .hero-art .art-badge{
+      align-self:flex-start;
+      display:inline-flex;
+      padding:.5rem .8rem;
+      border-radius:999px;
+      border:1px solid var(--line);
+      background:rgba(255,255,255,.08);
+      font-weight:800;
+      font-size:.92rem;
+    }
+    .hero-art .art-icon{
+      flex:1;
+      display:grid;
+      place-items:center;
+      color:var(--ink);
+      padding:6px;
+    }
+    .hero-art svg{
+      width:100%;
+      max-width:220px;
+      opacity:.96;
+    }
+
+    main{
+      width:min(var(--max), calc(100vw - 24px));
+      margin:-44px auto 110px;
+      position:relative;
+      z-index:2;
+    }
+    .quick-nav{
+      display:flex;
+      flex-wrap:wrap;
+      gap:.58rem;
+      padding:12px;
+      border-radius:22px;
+      background:rgba(255,255,255,.10);
+      border:1px solid var(--line);
+      box-shadow:var(--shadow);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      margin-bottom:18px;
+    }
+    .quick-nav a{
+      text-decoration:none;
+      padding:.74rem .94rem;
+      border-radius:999px;
+      background:rgba(255,255,255,.08);
+      border:1px solid var(--line);
+      color:var(--ink);
+      font-weight:800;
+      font-size:.91rem;
+      min-height:44px;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+    }
+    .panel{
+      background:linear-gradient(180deg, rgba(255,255,255,.11), rgba(255,255,255,.07));
+      border:1px solid var(--line);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+      padding:1.2rem;
+      margin-bottom:18px;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+    .panel h2{
+      margin:.1rem 0 .42rem;
+      font-size:clamp(1.55rem, 3vw, 2.2rem);
+      line-height:1.08;
+      letter-spacing:-.02em;
+    }
+    .lead{
+      margin:0 0 1rem;
+      color:var(--muted);
+      font-size:1.02rem;
+    }
+    .pill-row{
+      display:flex;
+      flex-wrap:wrap;
+      gap:.65rem;
+    }
+    .toggle-btn{
+      min-height:48px;
+      padding:.84rem 1rem;
+      border-radius:999px;
+      border:1px solid var(--line);
+      background:rgba(255,255,255,.06);
+      color:var(--ink);
+      font-weight:800;
+      cursor:pointer;
+    }
+    .toggle-btn.active{
+      color:#09131d;
+      background:linear-gradient(135deg, var(--accent), var(--accent3));
+      box-shadow:0 12px 24px rgba(0,0,0,.12);
+    }
+    .overview-grid,.story-grid,.discussion-list,.mini-grid{
+      display:grid;
+      gap:14px;
+      grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    }
+    .mini-card,.timeline-card,.discussion-card{
+      border-radius:20px;
+      padding:1rem;
+      background:rgba(255,255,255,.07);
+      border:1px solid var(--line);
+    }
+    .mini-card strong{
+      display:block;
+      margin-bottom:.35rem;
+      font-size:.95rem;
+      color:var(--ink);
+    }
+    .timeline-card{
+      position:relative;
+      padding-top:1.15rem;
+      overflow:hidden;
+    }
+    .timeline-card::before{
+      content:attr(data-step);
+      position:absolute;
+      top:.8rem;
+      right:.95rem;
+      width:2rem;
+      height:2rem;
+      border-radius:999px;
+      display:grid;
+      place-items:center;
+      font-weight:900;
+      font-size:.92rem;
+      color:#09131d;
+      background:linear-gradient(135deg, var(--accent), var(--accent2));
+    }
+    .timeline-card h3{
+      margin:.1rem 0 .45rem;
+      font-size:1.08rem;
+      line-height:1.15;
+      max-width:90%;
+    }
+    .timeline-card p,.mini-card div,.discussion-card p{
+      margin:0;
+      color:var(--muted);
+    }
+    textarea{
+      width:100%;
+      min-height:160px;
+      padding:1rem 1rem;
+      border-radius:18px;
+      border:1px solid var(--line);
+      background:rgba(255,255,255,.06);
+      color:var(--ink);
+      font:inherit;
+      resize:vertical;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.05);
+    }
+    textarea::placeholder{color:var(--muted)}
+    .field-note{
+      display:flex;
+      justify-content:space-between;
+      gap:.75rem;
+      flex-wrap:wrap;
+      margin-top:.7rem;
+      color:var(--muted);
+      font-size:.9rem;
+    }
+
+    .legend-row{
+      display:flex;
+      flex-wrap:wrap;
+      gap:.55rem;
+      margin:0 0 1rem;
+    }
+    .legend-row span{
+      padding:.48rem .72rem;
+      border-radius:999px;
+      background:rgba(255,255,255,.07);
+      border:1px solid var(--line);
+      color:var(--ink);
+      font-size:.88rem;
+      font-weight:800;
+    }
+    .legend-row strong{
+      display:inline-grid;
+      place-items:center;
+      width:1.32rem;
+      height:1.32rem;
+      border-radius:999px;
+      color:#09131d;
+      background:linear-gradient(135deg, var(--accent), var(--accent2));
+      margin-right:.3rem;
+      font-size:.8rem;
+    }
+
+    .sort-grid,.scenario-grid{
+      display:grid;
+      gap:14px;
+      grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    }
+    .sort-card,.scenario-card{
+      border-radius:22px;
+      padding:1rem;
+      background:rgba(255,255,255,.07);
+      border:1px solid var(--line);
+      box-shadow:var(--shadow);
+      display:flex;
+      flex-direction:column;
+      gap:.85rem;
+    }
+    .kicker{
+      display:inline-flex;
+      align-items:center;
+      align-self:flex-start;
+      min-height:30px;
+      padding:.3rem .62rem;
+      border-radius:999px;
+      background:rgba(255,255,255,.08);
+      border:1px solid var(--line);
+      font-size:.78rem;
+      font-weight:900;
+      letter-spacing:.03em;
+      text-transform:uppercase;
+      color:var(--muted);
+    }
+    .sort-card h3,.scenario-card h3{
+      margin:0;
+      font-size:1.08rem;
+      line-height:1.15;
+    }
+    .sort-card p,.scenario-card p{
+      margin:0;
+      color:var(--muted);
+    }
+    .choice-grid{
+      display:grid;
+      gap:.55rem;
+    }
+    .choice-btn{
+      appearance:none;
+      border:1px solid var(--line);
+      background:rgba(255,255,255,.06);
+      color:var(--ink);
+      min-height:48px;
+      border-radius:16px;
+      padding:.78rem .85rem;
+      text-align:left;
+      font:inherit;
+      font-weight:700;
+      cursor:pointer;
+      transition:transform .12s ease, border-color .18s ease, background .18s ease, box-shadow .18s ease;
+    }
+    .choice-btn:hover{transform:translateY(-1px)}
+    .choice-btn.selected{
+      box-shadow:0 12px 22px rgba(0,0,0,.1);
+    }
+    .choice-btn.correct{
+      background:var(--goodwash);
+      border-color:var(--good);
+    }
+    .choice-btn.incorrect{
+      background:var(--badwash);
+      border-color:var(--bad);
+    }
+    .feedback{
+      display:none;
+      border-radius:16px;
+      padding:.84rem .92rem;
+      background:rgba(255,255,255,.06);
+      border:1px solid var(--line);
+      color:var(--ink);
+      font-weight:700;
+      font-size:.95rem;
+    }
+    .feedback.show{display:block}
+    .feedback.warn{
+      background:var(--warnwash);
+      border-color:var(--warn);
+      color:var(--ink);
+    }
+
+    .discussion-list{
+      grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+    }
+    .discussion-card ul{
+      margin:.2rem 0 0 1.1rem;
+      padding:0;
+      color:var(--muted);
+    }
+    .discussion-card li{margin:.48rem 0}
+    .apply-card{
+      padding:1rem;
+      border-radius:20px;
+      background:linear-gradient(135deg, rgba(255,255,255,.10), rgba(255,255,255,.06));
+      border:1px solid var(--line);
+      font-weight:800;
+      color:var(--ink);
+    }
+    .rating-wrap{
+      margin-top:1rem;
+      display:flex;
+      flex-wrap:wrap;
+      gap:.65rem;
+      align-items:center;
+    }
+    .rating-wrap .label{
+      font-weight:800;
+      color:var(--ink);
+    }
+    .rating-row{
+      display:flex;
+      gap:.55rem;
+      flex-wrap:wrap;
+    }
+    .rating-btn{
+      appearance:none;
+      cursor:pointer;
+      min-width:50px;
+      min-height:48px;
+      border-radius:16px;
+      border:1px solid var(--line);
+      background:rgba(255,255,255,.06);
+      color:var(--ink);
+      font-weight:900;
+      font-size:1rem;
+    }
+    .rating-btn.active{
+      color:#09131d;
+      background:linear-gradient(135deg, var(--accent), var(--accent2));
+    }
+
+    .reset-row{
+      display:flex;
+      justify-content:space-between;
+      gap:12px;
+      flex-wrap:wrap;
+      align-items:center;
+      margin-top:1rem;
+    }
+    .small{
+      color:var(--muted);
+      font-size:.92rem;
+    }
+
+    .lesson-dock{
+      position:fixed;
+      left:12px;
+      right:12px;
+      bottom:12px;
+      z-index:9998;
+      display:flex;
+      gap:8px;
+      padding:10px;
+      border-radius:999px;
+      background:rgba(8,14,19,.88);
+      border:1px solid var(--line);
+      box-shadow:0 18px 42px rgba(0,0,0,.28);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+    .lesson-dock a{
+      flex:1;
+      min-height:48px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      text-decoration:none;
+      border-radius:999px;
+      color:var(--ink);
+      font-weight:800;
+      font-size:.95rem;
+      background:rgba(255,255,255,.06);
+      border:1px solid rgba(255,255,255,.08);
+      padding:.7rem .8rem;
+      text-align:center;
+    }
+    .lesson-dock a.primary{
+      color:#09131d;
+      background:linear-gradient(135deg, var(--accent), var(--accent3));
+    }
+
+    @media (max-width: 920px){
+      .hero-inner{
+        grid-template-columns:1fr;
+        gap:14px;
+      }
+      .hero-art{
+        width:100%;
+        max-width:300px;
+        justify-self:start;
+      }
+    }
+    @media (max-width: 700px){
+      .hero{padding-top:78px; min-height:auto}
+      .hero-actions .btn{
+        flex:1 1 100%;
+      }
+      .progress-chip{
+        left:14px;
+        right:auto;
+        top:14px;
+      }
+      .panel{padding:1rem}
+      .lesson-dock a{font-size:.88rem}
+    }
+  
+    :root{color-scheme:dark}
+    main{scroll-margin-top:120px}
+    .skip-link{
+      position:fixed;
+      left:12px;
+      top:10px;
+      z-index:2000;
+      padding:.75rem 1rem;
+      border-radius:999px;
+      background:#ffffff;
+      color:#09131d;
+      font-weight:900;
+      text-decoration:none;
+      transform:translateY(-140%);
+      transition:transform .18s ease;
+      box-shadow:0 12px 32px rgba(0,0,0,.22);
+    }
+    .skip-link:focus{transform:translateY(0)}
+    .support-panel, .student-support{
+      margin:0 0 18px;
+      padding:1rem;
+      border-radius:22px;
+      border:1px solid var(--line);
+      background:linear-gradient(180deg, rgba(255,255,255,.10), rgba(255,255,255,.06));
+      box-shadow:var(--shadow);
+    }
+    .support-grid{
+      display:grid;
+      gap:.8rem;
+      grid-template-columns:repeat(auto-fit, minmax(190px, 1fr));
+    }
+    .support-card{
+      padding:1rem;
+      border-radius:18px;
+      border:1px solid var(--line);
+      background:rgba(255,255,255,.05);
+    }
+    .support-card strong{
+      display:block;
+      margin-bottom:.35rem;
+      color:var(--text, var(--ink));
+      font-size:.95rem;
+    }
+    .support-card p{margin:0; color:var(--muted)}
+    .quick-nav, .quick-jump, .quick-links{
+      position:sticky;
+      top:44px;
+      z-index:1050;
+      overflow:auto;
+      scrollbar-width:none;
+    }
+    .quick-nav::-webkit-scrollbar, .quick-jump::-webkit-scrollbar, .quick-links::-webkit-scrollbar{display:none}
+    .quick-nav a, .quick-jump a, .quick-link{
+      min-height:48px;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      touch-action:manipulation;
+    }
+    [id]{scroll-margin-top:116px}
+    a, button, textarea, input, select{touch-action:manipulation}
+    a:focus-visible, button:focus-visible, textarea:focus-visible, input:focus-visible, select:focus-visible{
+      outline:3px solid var(--accent3, var(--accent-3, var(--accent)));
+      outline-offset:3px;
+    }
+    @media (max-width: 700px){
+      .support-panel, .student-support{padding:.9rem}
+      .support-card{padding:.9rem}
+    }
+    @media (prefers-reduced-motion: reduce){
+      html{scroll-behavior:auto}
+      *, *::before, *::after{
+        animation:none !important;
+        transition:none !important;
+        transform:none !important;
+      }
+    }
+
+
+</head>
+<body data-grade="middle">
+<a class="skip-link" href="#mainContent">Skip to lesson</a>
+  <div class="progress-shell" aria-hidden="true"><div class="progress-bar" id="progressBar"></div></div>
+  <div class="progress-chip" id="progressChip">0 / 0 complete</div>
+
+  <section class="hero">
+    <div class="hero-inner">
+      <div>
+        <div class="eyebrow">5. Resiliency Lesson Plan • Inner Lab • Lesson 4 of 10</div>
+        <h1>Don’t Take the Bait</h1>
+        <p>When someone tries to hook your emotions, resilience can look like pausing long enough to choose your response instead of reacting on command.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#warmup">Start the lesson</a>
+          <a class="btn btn-secondary" href="resilience_inner_lab_hub.html">Lab hub</a>
+        </div>
+        <div class="hero-callout">Big idea: not every invite to react deserves an RSVP.</div>
+        <div class="hero-tags">
+          <span>pause</span>
+<span>provocation</span>
+<span>emotional control</span>
+<span>response</span>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="art-badge">Response skills strand</div>
+        <div class="art-icon">
+          
+        <svg viewBox="0 0 220 220" aria-hidden="true">
+          <rect x="56" y="50" width="36" height="120" rx="12" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="128" y="50" width="36" height="120" rx="12" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="110" cy="110" r="84" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main id="mainContent">
+    <nav class="quick-nav" aria-label="Quick lesson navigation">
+      <a href="#start">Start</a>
+      <a href="#overview">Overview</a>
+      <a href="#warmup">Warm-up</a>
+      <a href="#story">Story</a>
+      <a href="#sorter">Sort it</a>
+      <a href="#scenario">Scenarios</a>
+      <a href="#apply">Try it</a>
+      <a href="#exit">Exit ticket</a>
+    </nav>
+
+    <section id="start" class="panel support-panel" aria-label="How to use this lesson">
+      <div class="support-grid">
+        <div class="support-card"><strong>How to use it</strong><p>Pick middle or high school mode once, then tap through. You can write, talk it out, or pause between sections.</p></div>
+        <div class="support-card"><strong>Time</strong><p>About 12–18 minutes total, or one section at a time if you want a shorter check-in.</p></div>
+        <div class="support-card"><strong>Keep it safe</strong><p>You never have to share private details. Use a fictional example, keep it general, or skip a prompt if needed.</p></div>
+        <div class="support-card"><strong>Real-world support</strong><p>If a prompt connects to a real problem, talk to a trusted adult, teacher, counselor, or support person.</p></div>
+      </div>
+    </section>
+
+
+    <section id="overview" class="panel">
+      <h2>Set the lesson level</h2>
+      <p class="lead">Switch the language so it feels right for your learner, then jump in.</p>
+      <div class="pill-row" role="tablist" aria-label="Lesson language level">
+        <button class="toggle-btn active" data-grade-btn="middle" type="button" aria-pressed="true">Middle school</button>
+        <button class="toggle-btn" data-grade-btn="high" type="button" aria-pressed="false">High school</button>
+      </div>
+      <div class="overview-grid" style="margin-top:1rem;">
+        <div class="mini-card">
+          <strong data-block="middle">Essential question</strong>
+          <strong data-block="high">Essential question</strong>
+          <div data-block="middle">How do you stop other people from pushing your buttons so easily?</div>
+          <div data-block="high">What changes when you see provocation as bait instead of as an order to react immediately?</div>
+        </div>
+        <div class="mini-card">
+          <strong data-block="middle">Skill focus</strong>
+          <strong data-block="high">Skill focus</strong>
+          <div data-block="middle">Recognize bait and practice one pause move.</div>
+          <div data-block="high">Differentiate impulse, escalation, and intentional response under social pressure.</div>
+        </div>
+        <div class="mini-card">
+          <strong>Suggested time</strong>
+          <div>15–20 min mini-lesson</div>
+        </div>
+        <div class="mini-card">
+          <strong>Teacher angle</strong>
+          <div>Students often hear &#x27;just ignore it&#x27; as passive. This lesson reframes pause as active control, not weakness.</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="warmup" class="panel">
+      <h2>Warm-up</h2>
+      <p class="lead" data-block="middle">Write about a time someone got a reaction out of you faster than you wanted.</p>
+      <p class="lead" data-block="high">What kinds of comments, jokes, or situations hook you fastest? Why do those triggers hit so hard?</p>
+      <textarea id="warmupNote" placeholder="Type a few sentences here..."></textarea>
+      <div class="field-note">
+        <span>Saved on this device when local browser storage is available.</span>
+        <span id="warmupCount">0 characters</span>
+      </div>
+    </section>
+
+    <section id="story" class="panel">
+      <h2>Story snapshots</h2>
+      <p class="lead">This lesson uses a group-chat style story because bait often works by creating urgency: react now or lose face.</p>
+      <div class="story-grid">
+        
+        <article class="timeline-card" data-step="1">
+          <h3>The hook appears</h3>
+          <p>A clip of Devin tripping in P.E. lands in a group chat. The jokes start instantly, and someone tags him to get a response.</p>
+        </article>
+
+        <article class="timeline-card" data-step="2">
+          <h3>His body wants to answer fast</h3>
+          <p>Devin feels heat, embarrassment, and the urge to clap back harder than everyone else. The bait is working because it feels urgent.</p>
+        </article>
+
+        <article class="timeline-card" data-step="3">
+          <h3>He inserts a pause</h3>
+          <p>Instead of answering immediately, he steps away, breathes, and decides what outcome he actually wants. He realizes that a fast reaction would feed the show.</p>
+        </article>
+
+        <article class="timeline-card" data-step="4">
+          <h3>The response gets strategic</h3>
+          <p>He answers later, more directly and with less fuel. The resilient move is not &#x27;having no feelings.&#x27; It is refusing to let somebody else time your emotions.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="sorter" class="panel">
+      <h2>What kind of move is this?</h2>
+      <p class="lead">Identify what escalates, what pauses, and what gives your power away.</p>
+      <div class="legend-row">
+        <span><strong>A</strong> Bait taken</span>
+<span><strong>B</strong> Pause move</span>
+<span><strong>C</strong> Calm response</span>
+<span><strong>D</strong> Escalation</span>
+      </div>
+      <div class="sort-grid">
+        
+        <article class="sort-card" data-kind="sort" data-key="sort1" data-answer="a" data-target-label="Bait taken" data-correct-text="That is bait taken. The other person controlled the timing.">
+          <div class="kicker">Card 1</div>
+          <p>You type the first angry thing that pops into your head and hit send instantly.</p>
+          <div class="choice-grid">
+            <button class="choice-btn" type="button" data-choice="a">Bait taken</button>
+<button class="choice-btn" type="button" data-choice="b">Pause move</button>
+<button class="choice-btn" type="button" data-choice="c">Calm response</button>
+<button class="choice-btn" type="button" data-choice="d">Escalation</button>
+          </div>
+          <div class="feedback" aria-live="polite"></div>
+        </article>
+
+        <article class="sort-card" data-kind="sort" data-key="sort2" data-answer="b" data-target-label="Pause move" data-correct-text="That is a pause move. You are slowing the chain reaction.">
+          <div class="kicker">Card 2</div>
+          <p>You lock your phone, take three breaths, and decide what outcome you want first.</p>
+          <div class="choice-grid">
+            <button class="choice-btn" type="button" data-choice="a">Bait taken</button>
+<button class="choice-btn" type="button" data-choice="b">Pause move</button>
+<button class="choice-btn" type="button" data-choice="c">Calm response</button>
+<button class="choice-btn" type="button" data-choice="d">Escalation</button>
+          </div>
+          <div class="feedback" aria-live="polite"></div>
+        </article>
+
+        <article class="sort-card" data-kind="sort" data-key="sort3" data-answer="c" data-target-label="Calm response" data-correct-text="That is a calm response. It protects dignity without feeding the performance.">
+          <div class="kicker">Card 3</div>
+          <p>You answer later with one clear statement and no extra fuel.</p>
+          <div class="choice-grid">
+            <button class="choice-btn" type="button" data-choice="a">Bait taken</button>
+<button class="choice-btn" type="button" data-choice="b">Pause move</button>
+<button class="choice-btn" type="button" data-choice="c">Calm response</button>
+<button class="choice-btn" type="button" data-choice="d">Escalation</button>
+          </div>
+          <div class="feedback" aria-live="polite"></div>
+        </article>
+
+        <article class="sort-card" data-kind="sort" data-key="sort4" data-answer="d" data-target-label="Escalation" data-correct-text="That is escalation. The situation gets larger and messier.">
+          <div class="kicker">Card 4</div>
+          <p>You post screenshots, add extra insults, and try to win the humiliation contest.</p>
+          <div class="choice-grid">
+            <button class="choice-btn" type="button" data-choice="a">Bait taken</button>
+<button class="choice-btn" type="button" data-choice="b">Pause move</button>
+<button class="choice-btn" type="button" data-choice="c">Calm response</button>
+<button class="choice-btn" type="button" data-choice="d">Escalation</button>
+          </div>
+          <div class="feedback" aria-live="polite"></div>
+        </article>
+
+        <article class="sort-card" data-kind="sort" data-key="sort5" data-answer="b" data-target-label="Pause move" data-correct-text="That is a pause move again. Time can be part of the skill.">
+          <div class="kicker">Card 5</div>
+          <p>You let yourself cool down before deciding whether a response is even needed.</p>
+          <div class="choice-grid">
+            <button class="choice-btn" type="button" data-choice="a">Bait taken</button>
+<button class="choice-btn" type="button" data-choice="b">Pause move</button>
+<button class="choice-btn" type="button" data-choice="c">Calm response</button>
+<button class="choice-btn" type="button" data-choice="d">Escalation</button>
+          </div>
+          <div class="feedback" aria-live="polite"></div>
+        </article>
+      </div>
+    </section>
+
+    <section id="scenario" class="panel">
+      <h2>Scenario choices</h2>
+      <p class="lead">Choose the move that keeps your hands on the wheel.</p>
+      <div class="scenario-grid">
+        
+        <article class="scenario-card" data-kind="scenario" data-key="scenario1" data-answer="b" data-correct-text="Yes. The first win is not the perfect line. It is regaining control over the timing." data-warn-text="Look for the answer that breaks urgency and gives you choice again.">
+          <div class="kicker">Scenario 1</div>
+          <h3>The hallway joke</h3>
+          <p>Someone repeats a joke about you as you walk by. You feel your chest tighten. Best first move?</p>
+          <div class="choice-grid">
+            <button class="choice-btn" type="button" data-choice="a">React instantly so nobody thinks you are weak.</button>
+<button class="choice-btn" type="button" data-choice="b">Pause the impulse, breathe, and decide whether to answer now, later, or not at all.</button>
+<button class="choice-btn" type="button" data-choice="c">Laugh even though it bothers you and hold the anger until it explodes elsewhere.</button>
+<button class="choice-btn" type="button" data-choice="d">Start a bigger rumor about them.</button>
+          </div>
+          <div class="feedback" aria-live="polite"></div>
+        </article>
+
+        <article class="scenario-card" data-kind="scenario" data-key="scenario2" data-answer="c" data-correct-text="Right. Resilience here is strategic: not every comment deserves your energy." data-warn-text="Choose the move that keeps your goal in charge instead of the provoker.">
+          <div class="kicker">Scenario 2</div>
+          <h3>The trolling comment</h3>
+          <p>A stranger leaves a provoking comment under your video. What is the strongest resilient move?</p>
+          <div class="choice-grid">
+            <button class="choice-btn" type="button" data-choice="a">Give them three paragraphs of angry explanation.</button>
+<button class="choice-btn" type="button" data-choice="b">Delete your account immediately.</button>
+<button class="choice-btn" type="button" data-choice="c">Notice the bait, choose whether engagement helps anything, and respond only if it serves your goal.</button>
+<button class="choice-btn" type="button" data-choice="d">Ask your friends to attack them back.</button>
+          </div>
+          <div class="feedback" aria-live="polite"></div>
+        </article>
+
+        <article class="scenario-card" data-kind="scenario" data-key="scenario3" data-answer="c" data-correct-text="Exactly. The skill is not suppressing emotion; it is choosing who shows up next." data-warn-text="The best answer creates space between the trigger and the response.">
+          <div class="kicker">Scenario 3</div>
+          <h3>The family button</h3>
+          <p>A family member uses a tone that always hooks you. You know the pattern. What helps?</p>
+          <div class="choice-grid">
+            <button class="choice-btn" type="button" data-choice="a">Pretend you are not upset at all.</button>
+<button class="choice-btn" type="button" data-choice="b">Match their tone instantly.</button>
+<button class="choice-btn" type="button" data-choice="c">Name the trigger to yourself, slow down, and answer with the version of you that you want in the room.</button>
+<button class="choice-btn" type="button" data-choice="d">Leave by slamming every door possible.</button>
+          </div>
+          <div class="feedback" aria-live="polite"></div>
+        </article>
+      </div>
+    </section>
+
+    <section id="discussion" class="panel">
+      <h2>Discussion prompts</h2>
+      <p class="lead">Use these for a fast partner talk, class debrief, or parent-student conversation.</p>
+      <div class="discussion-list" data-block="middle">
+        <article class="discussion-card">
+          <p><strong>Middle school prompts</strong></p>
+          <ul>
+            <li>Why does bait feel urgent?</li>
+<li>How can pausing actually be powerful instead of passive?</li>
+<li>What are signs that you are about to react on someone else’s timeline?</li>
+          </ul>
+        </article>
+      </div>
+      <div class="discussion-list" data-block="high">
+        <article class="discussion-card">
+          <p><strong>High school prompts</strong></p>
+          <ul>
+            <li>How do status, embarrassment, and audience pressure increase reactivity?</li>
+<li>What is the difference between suppression and regulation?</li>
+<li>How does social media reward people for taking the bait?</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="apply" class="panel">
+      <h2>Next 24 hours challenge</h2>
+      <p class="lead">The goal is one real rep, not a perfect personality transformation.</p>
+      <div class="apply-card" data-block="middle">Choose one pause move you can use this week: breathe, step away, count, type and delete, or talk later.</div>
+      <div class="apply-card" data-block="high">Map one recurring trigger. Identify the first body signal, the story you tell yourself, and the response you want to practice instead.</div>
+    </section>
+
+    <section id="exit" class="panel">
+      <h2>Exit ticket</h2>
+      <p class="lead" data-block="middle">Finish this sentence: “When I feel hooked, one pause move I can use is…”</p>
+      <p class="lead" data-block="high">Finish this sentence: “A trigger that speeds me up is…, and the response I want to own instead is…”</p>
+      <textarea id="exitNote" placeholder="Write your exit ticket here..."></textarea>
+      <div class="field-note">
+        <span>Student reflection stays on this device only.</span>
+        <span id="exitCount">0 characters</span>
+      </div>
+
+      <div class="rating-wrap">
+        <div class="label">How ready do you feel to try this skill?</div>
+        <div class="rating-row" aria-label="Readiness rating">
+          <button class="rating-btn" type="button" data-rating="1" aria-pressed="false">1</button>
+          <button class="rating-btn" type="button" data-rating="2" aria-pressed="false">2</button>
+          <button class="rating-btn" type="button" data-rating="3" aria-pressed="false">3</button>
+          <button class="rating-btn" type="button" data-rating="4" aria-pressed="false">4</button>
+          <button class="rating-btn" type="button" data-rating="5" aria-pressed="false">5</button>
+        </div>
+      </div>
+
+      <div class="reset-row">
+        <div class="small">Use the reset button if you want a fresh copy for another student.</div>
+        <button id="resetAll" class="btn btn-secondary" type="button">Reset lesson</button>
+      </div>
+    </section>
+  </main>
+
+  <nav class="lesson-dock" aria-label="Lesson navigation">
+    <a href="lesson_difference_as_filter_connected.html" title="Difference as a Filter">← Prev</a>
+    <a class="primary" href="resilience_inner_lab_hub.html" title="5. Resiliency Lesson Plan Inner Lab hub">Hub</a>
+    <a href="lesson_rejection_not_erasure_connected.html" title="Rejection Is Not Erasure">Next →</a>
+  </nav>
+
+  <script>
+    (function(){
+      const KEY = "resilience-inner-lab-dont_take_the_bait-v1";
+      const memoryStore = {};
+      const storage = {
+        get(key){
+          try { return window.localStorage.getItem(key); } catch (err) { return Object.prototype.hasOwnProperty.call(memoryStore, key) ? memoryStore[key] : null; }
+        },
+        set(key, value){
+          try { window.localStorage.setItem(key, value); } catch (err) { memoryStore[key] = String(value); }
+        },
+        remove(key){
+          try { window.localStorage.removeItem(key); } catch (err) { delete memoryStore[key]; }
+        }
+      };
+
+      function defaultState(){
+        return {
+          grade: "middle",
+          warmupNote: "",
+          exitNote: "",
+          rating: "",
+          choices: {}
+        };
+      }
+
+      function loadState(){
+        try {
+          const raw = storage.get(KEY);
+          if(!raw) return defaultState();
+          const parsed = JSON.parse(raw);
+          return Object.assign(defaultState(), parsed || {});
+        } catch (err) {
+          return defaultState();
+        }
+      }
+
+      let state = loadState();
+
+      function saveState(){
+        storage.set(KEY, JSON.stringify(state));
+        updateProgress();
+      }
+
+      function setGrade(grade){
+        state.grade = grade;
+        document.body.setAttribute("data-grade", grade);
+        document.querySelectorAll("[data-grade-btn]").forEach(btn => {
+          const active = btn.getAttribute("data-grade-btn") === grade;
+          btn.classList.toggle("active", active);
+          btn.setAttribute("aria-pressed", active ? "true" : "false");
+        });
+        saveState();
+      }
+
+      function updateCount(el, counterEl){
+        if(!el || !counterEl) return;
+        counterEl.textContent = (el.value || "").length + " characters";
+      }
+
+      function applyStoredChoices(){
+        document.querySelectorAll("[data-kind]").forEach(card => {
+          const key = card.getAttribute("data-key");
+          const selected = state.choices[key];
+          if(!selected) return;
+          applyChoice(card, selected, false);
+        });
+      }
+
+      function applyChoice(card, selectedChoice, shouldSave=true){
+        const kind = card.getAttribute("data-kind");
+        const key = card.getAttribute("data-key");
+        const answer = card.getAttribute("data-answer");
+        const isCorrect = selectedChoice === answer;
+
+        card.querySelectorAll(".choice-btn").forEach(btn => {
+          const choice = btn.getAttribute("data-choice");
+          btn.classList.remove("selected", "correct", "incorrect");
+          if(choice === selectedChoice){
+            btn.classList.add("selected");
+            btn.classList.add(isCorrect ? "correct" : "incorrect");
+          }
+          if(isCorrect && choice === answer){
+            btn.classList.add("correct");
+          }
+        });
+
+        const feedback = card.querySelector(".feedback");
+        if(feedback){
+          if(isCorrect){
+            feedback.textContent = card.getAttribute("data-correct-text") || "Nice work.";
+            feedback.className = "feedback show";
+          } else {
+            if(kind === "sort"){
+              const label = card.getAttribute("data-target-label") || "the stronger category";
+              feedback.textContent = "Try again. This move is closer to: " + label + ".";
+            } else {
+              feedback.textContent = card.getAttribute("data-warn-text") || "Look for the option that protects dignity, clarity, and the next best move.";
+            }
+            feedback.className = "feedback show warn";
+          }
+        }
+
+        state.choices[key] = selectedChoice;
+        if(shouldSave) saveState();
+      }
+
+      function updateRating(){
+        document.querySelectorAll(".rating-btn").forEach(btn => {
+          const active = btn.getAttribute("data-rating") === String(state.rating || "");
+          btn.classList.toggle("active", active);
+          btn.setAttribute("aria-pressed", active ? "true" : "false");
+        });
+      }
+
+      function updateProgress(){
+        const completions = [];
+        completions.push((state.warmupNote || "").trim().length > 0);
+
+        document.querySelectorAll('[data-kind="sort"]').forEach(card => {
+          const key = card.getAttribute("data-key");
+          const answer = card.getAttribute("data-answer");
+          completions.push((state.choices[key] || "") === answer);
+        });
+
+        document.querySelectorAll('[data-kind="scenario"]').forEach(card => {
+          const key = card.getAttribute("data-key");
+          completions.push(Boolean(state.choices[key]));
+        });
+
+        completions.push((state.exitNote || "").trim().length > 0);
+        completions.push(Boolean(state.rating));
+
+        const completeCount = completions.filter(Boolean).length;
+        const total = completions.length;
+        const percent = total ? Math.round((completeCount / total) * 100) : 0;
+
+        const bar = document.getElementById("progressBar");
+        const chip = document.getElementById("progressChip");
+        if(bar) bar.style.width = percent + "%";
+        if(chip) chip.textContent = completeCount + " / " + total + " complete";
+      }
+
+      function resetLesson(){
+        const ok = window.confirm("Reset saved notes and choices for this lesson?");
+        if(!ok) return;
+        storage.remove(KEY);
+        state = defaultState();
+        window.location.reload();
+      }
+
+      function init(){
+        const warmupNote = document.getElementById("warmupNote");
+        const exitNote = document.getElementById("exitNote");
+        const warmupCount = document.getElementById("warmupCount");
+        const exitCount = document.getElementById("exitCount");
+
+        setGrade(state.grade || "middle");
+
+        if(warmupNote){
+          warmupNote.value = state.warmupNote || "";
+          updateCount(warmupNote, warmupCount);
+          warmupNote.addEventListener("input", function(){
+            state.warmupNote = warmupNote.value;
+            updateCount(warmupNote, warmupCount);
+            saveState();
+          });
+        }
+
+        if(exitNote){
+          exitNote.value = state.exitNote || "";
+          updateCount(exitNote, exitCount);
+          exitNote.addEventListener("input", function(){
+            state.exitNote = exitNote.value;
+            updateCount(exitNote, exitCount);
+            saveState();
+          });
+        }
+
+        document.querySelectorAll("[data-grade-btn]").forEach(btn => {
+          btn.addEventListener("click", function(){
+            setGrade(btn.getAttribute("data-grade-btn"));
+          });
+        });
+
+        document.querySelectorAll("[data-kind] .choice-btn").forEach(btn => {
+          btn.addEventListener("click", function(){
+            const card = btn.closest("[data-kind]");
+            if(!card) return;
+            applyChoice(card, btn.getAttribute("data-choice"), true);
+          });
+        });
+
+        document.querySelectorAll(".rating-btn").forEach(btn => {
+          btn.addEventListener("click", function(){
+            state.rating = btn.getAttribute("data-rating");
+            updateRating();
+            saveState();
+          });
+        });
+
+        const resetBtn = document.getElementById("resetAll");
+        if(resetBtn){
+          resetBtn.addEventListener("click", resetLesson);
+        }
+
+        applyStoredChoices();
+        updateRating();
+        updateProgress();
+      }
+
+      window.addEventListener("DOMContentLoaded", init);
+    })();
+  </script>
+
+  <script>
+    (function(){
+      const memoryStore = {};
+      const store = {
+        get(key){
+          try { return window.localStorage.getItem(key); } catch (err) { return Object.prototype.hasOwnProperty.call(memoryStore, key) ? memoryStore[key] : null; }
+        },
+        set(key, value){
+          try { window.localStorage.setItem(key, value); } catch (err) { memoryStore[key] = String(value); }
+        }
+      };
+      const GRADE_KEY = 'resilience-global-grade-v2';
+      const STATUS_PREFIX = 'resilience-lesson-status-v2:';
+      const pageId = (window.location.pathname.split('/').pop() || document.title || 'lesson').split('#')[0];
+
+      function preferredGrade(){
+        try {
+          const param = new URLSearchParams(window.location.search).get('grade');
+          if(param === 'middle' || param === 'high') return param;
+        } catch (err) {}
+        const stored = store.get(GRADE_KEY);
+        return stored === 'middle' || stored === 'high' ? stored : null;
+      }
+
+      function decorateInternalLinks(grade){
+        if(grade !== 'middle' && grade !== 'high') return;
+        document.querySelectorAll('a[href]').forEach(link => {
+          const raw = link.getAttribute('href');
+          if(!raw || raw.startsWith('#') || /^https?:/i.test(raw) || /^mailto:/i.test(raw) || /^javascript:/i.test(raw)) return;
+          const parts = raw.split('#');
+          const baseAndQuery = parts[0];
+          const hash = parts[1] ? '#' + parts.slice(1).join('#') : '';
+          const qIndex = baseAndQuery.indexOf('?');
+          const base = qIndex >= 0 ? baseAndQuery.slice(0, qIndex) : baseAndQuery;
+          const query = qIndex >= 0 ? baseAndQuery.slice(qIndex + 1) : '';
+          if(!/\.html$/i.test(base)) return;
+          const params = new URLSearchParams(query);
+          params.set('grade', grade);
+          link.setAttribute('href', base + '?' + params.toString() + hash);
+        });
+      }
+
+      function findGradeButtons(){
+        return {
+          middle: document.querySelector('[data-grade-btn="middle"]') || document.getElementById('levelMiddle'),
+          high: document.querySelector('[data-grade-btn="high"]') || document.getElementById('levelHigh')
+        };
+      }
+
+      function applyPreferredGrade(){
+        const pref = preferredGrade();
+        if(pref !== 'middle' && pref !== 'high') return;
+        const buttons = findGradeButtons();
+        const btn = pref === 'middle' ? buttons.middle : buttons.high;
+        if(btn){
+          setTimeout(() => {
+            try { btn.click(); } catch (err) {}
+          }, 40);
+        }
+        decorateInternalLinks(pref);
+      }
+
+      function watchGradeButtons(){
+        const buttons = findGradeButtons();
+        if(buttons.middle){
+          buttons.middle.addEventListener('click', function(){
+            store.set(GRADE_KEY, 'middle');
+            decorateInternalLinks('middle');
+          });
+        }
+        if(buttons.high){
+          buttons.high.addEventListener('click', function(){
+            store.set(GRADE_KEY, 'high');
+            decorateInternalLinks('high');
+          });
+        }
+      }
+
+      function progressText(){
+        const chip = document.getElementById('progressChip');
+        const label = document.getElementById('progressLabel');
+        return ((chip && chip.textContent) || (label && label.textContent) || '').trim();
+      }
+
+      function computeStatus(){
+        const text = progressText();
+        const match = text.match(/(\d+)\s*\/\s*(\d+)/);
+        if(match){
+          const done = Number(match[1] || 0);
+          const total = Number(match[2] || 0);
+          if(total > 0){
+            const pct = done / total;
+            if(pct >= 0.75) return 'complete';
+            if(done > 0) return 'started';
+            return 'new';
+          }
+        }
+        const typed = Array.from(document.querySelectorAll('textarea')).some(el => (el.value || '').trim().length > 0);
+        const selected = document.querySelector('.choice-btn.selected, .rating-btn.active, input:checked');
+        if(typed || selected) return 'started';
+        return 'new';
+      }
+
+      function saveStatus(){
+        store.set(STATUS_PREFIX + pageId, computeStatus());
+      }
+
+      function init(){
+        const pref = preferredGrade();
+        if(pref === 'middle' || pref === 'high') store.set(GRADE_KEY, pref);
+        decorateInternalLinks(pref || store.get(GRADE_KEY) || 'middle');
+        watchGradeButtons();
+        applyPreferredGrade();
+        setTimeout(saveStatus, 80);
+        document.addEventListener('input', function(){ setTimeout(saveStatus, 50); }, true);
+        document.addEventListener('click', function(){ setTimeout(saveStatus, 80); }, true);
+      }
+
+      if(document.readyState === 'loading'){
+        document.addEventListener('DOMContentLoaded', init);
+      } else {
+        init();
+      }
+    })();
+  </script>
+
+</body>
+</html>
+</style></head></html>

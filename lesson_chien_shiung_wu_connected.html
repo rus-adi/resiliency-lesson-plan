@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Chien-Shiung Wu — Prove It, Even If the Credit Travels | 5. Resiliency Lesson Plan</title>
+<style>
+
+:root{
+  --bg:#07111a; --bg2:#122236; --card:#14283d; --card2:rgba(255,255,255,.07);
+  --text:#eef7fc; --muted:#c7ddec; --line:rgba(255,255,255,.12); --accent:#8fd7ff; --accent2:#ffd37d; --accent3:#c9b4ff;
+  --good:#9fe6b4; --warn:#ffd98a; --bad:#ff9b99; --shadow:0 20px 48px rgba(0,0,0,.28); --radius:24px; --max:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0; color:var(--text); font-family:Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background:radial-gradient(circle at top right, color-mix(in srgb, var(--accent) 16%, transparent), transparent 28%), radial-gradient(circle at top left, color-mix(in srgb, var(--accent2) 14%, transparent), transparent 22%), linear-gradient(180deg, var(--bg), var(--bg2) 34%, #0b1622 100%); line-height:1.58; padding-bottom:88px; scroll-padding-top:110px;}
+a{color:inherit}
+img,svg{display:block; max-width:100%}
+.skip-link{position:fixed; left:12px; top:10px; z-index:2200; padding:.75rem 1rem; border-radius:999px; background:#fff; color:#09131d; font-weight:900; text-decoration:none; transform:translateY(-140%); transition:transform .18s ease; box-shadow:var(--shadow);}
+.skip-link:focus{transform:translateY(0)}
+.progress-shell{position:fixed; inset:0 0 auto 0; height:8px; background:rgba(255,255,255,.06); z-index:2100;}
+.progress-bar{height:100%; width:0%; background:linear-gradient(90deg,var(--accent),var(--accent2),var(--accent3)); border-radius:999px;}
+.system-nav-wrap{padding:18px 18px 0; position:sticky; top:8px; z-index:2000;}
+.system-nav{width:min(var(--max), 100%); margin:0 auto; display:flex; gap:.6rem; flex-wrap:wrap; align-items:center; justify-content:space-between; padding:.8rem; border-radius:20px; background:rgba(10,21,31,.84); border:1px solid var(--line); box-shadow:var(--shadow); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px);}
+.system-brand{display:flex; align-items:center; gap:.55rem; font-weight:900; color:#eaf6ff;}
+.system-brand::before{content:""; width:.78rem; height:.78rem; border-radius:999px; background:linear-gradient(135deg,var(--accent),var(--accent2));}
+.nav-links{display:flex; gap:.6rem; flex-wrap:wrap; align-items:center;}
+.system-link,.grade-btn,.mini-btn,.check-btn,.reset-btn,.scenario-option,.sort-btn{display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:.78rem 1rem; border-radius:16px; text-decoration:none; font-weight:800; font:inherit; border:1px solid var(--line); background:rgba(255,255,255,.06); color:var(--text); cursor:pointer;}
+.system-link:hover,.system-link:focus-visible,.grade-btn:hover,.grade-btn:focus-visible,.mini-btn:hover,.mini-btn:focus-visible,.check-btn:hover,.reset-btn:hover,.scenario-option:hover,.sort-btn:hover{background:rgba(255,255,255,.11); outline:none}
+.grade-toggle{display:flex; gap:.5rem; flex-wrap:wrap;}
+.grade-btn.active{background:linear-gradient(135deg, color-mix(in srgb, var(--accent) 24%, transparent), color-mix(in srgb, var(--accent2) 22%, transparent)); border-color:rgba(255,255,255,.18);}
+.shell{width:min(var(--max), 100%); margin:0 auto;}
+.hero{padding:26px 18px 22px;}
+.hero-grid{display:grid; gap:1rem; grid-template-columns:1.04fr .96fr; align-items:stretch;}
+.hero-copy,.hero-art,.section{padding:1.15rem; border-radius:26px; border:1px solid var(--line); background:linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.04)); box-shadow:var(--shadow);}
+.eyebrow{display:inline-flex; align-items:center; gap:.55rem; padding:.45rem .82rem; border-radius:999px; background:rgba(255,255,255,.06); border:1px solid var(--line); color:#eaf6ff; font-size:.92rem; font-weight:800; width:max-content;}
+.eyebrow::before{content:""; width:.72rem; height:.72rem; border-radius:999px; background:linear-gradient(135deg,var(--accent),var(--accent2));}
+h1{margin:.85rem 0 .45rem; font-size:clamp(2.05rem, 4.9vw, 4.1rem); line-height:1.03; letter-spacing:-.03em; max-width:14ch;}
+.hero-copy p{margin:0; color:#d8e9f5; font-size:clamp(1rem, 2.1vw, 1.1rem); max-width:60ch;}
+.hero-meta{display:flex; gap:.7rem; flex-wrap:wrap; margin:1rem 0 .8rem;}
+.hero-pill,.tag{padding:.62rem .82rem; border-radius:999px; background:rgba(255,255,255,.06); border:1px solid var(--line); color:#eaf6ff; font-weight:800;}
+.tag-row{display:flex; gap:.55rem; flex-wrap:wrap; margin-top:.85rem}
+.hero-actions{display:flex; gap:.75rem; flex-wrap:wrap; margin-top:1rem;}
+main{padding:0 18px 42px;}
+.quick-nav{position:sticky; top:90px; z-index:1500; padding:0 18px 10px;}
+.quick-nav-inner{width:min(var(--max), 100%); margin:0 auto; display:flex; gap:.65rem; flex-wrap:wrap; padding:.8rem; border-radius:20px; border:1px solid var(--line); background:rgba(12,24,35,.86); box-shadow:var(--shadow); backdrop-filter: blur(12px);}
+.mini-btn{min-height:40px; padding:.62rem .86rem; font-size:.94rem;}
+.stack{display:grid; gap:1rem;}
+.section h2{margin:.1rem 0 .38rem; font-size:clamp(1.36rem, 3vw, 1.96rem);}
+.section p{margin:0; color:var(--muted)}
+.section-lead{margin:.2rem 0 .95rem !important; max-width:74ch;}
+[data-block]{display:none;}
+body[data-grade="middle"] [data-block="middle"]{display:block;}
+body[data-grade="high"] [data-block="high"]{display:block;}
+.info-grid,.two-col,.scenario-grid,.reflection-grid,.footer-grid{display:grid; gap:1rem;}
+.info-grid{grid-template-columns:repeat(auto-fit,minmax(230px,1fr));}
+.two-col{grid-template-columns:repeat(auto-fit,minmax(260px,1fr));}
+.timeline{display:grid; gap:.95rem; grid-template-columns:repeat(auto-fit,minmax(210px,1fr));}
+.timeline-card,.note-card,.focus-card,.source-card,.footer-card{padding:1rem; border-radius:20px; border:1px solid var(--line); background:linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,.04));}
+.timeline-year{display:inline-flex; padding:.38rem .65rem; border-radius:999px; background:rgba(255,255,255,.08); border:1px solid var(--line); font-weight:900; color:#fff; font-size:.92rem; margin-bottom:.6rem;}
+.timeline-card h3,.note-card h3,.focus-card h3,.source-card h3,.footer-card h3{margin:.15rem 0 .35rem; font-size:1.08rem;}
+.timeline-card p,.note-card p,.focus-card p,.source-card p,.footer-card p{margin:0; color:var(--muted)}
+.bullet-card{padding:1rem; border-radius:20px; border:1px solid var(--line); background:linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,.04));}
+.bullet-card h3{margin:.15rem 0 .5rem; font-size:1.05rem;}
+.bullet-card ul{margin:0; padding-left:1.1rem; color:var(--muted)}
+.bullet-card li + li{margin-top:.55rem}
+.label-good{color:#f7fff8;}
+.label-good::before{content:"✓ "; color:var(--good); font-weight:900;}
+.label-crit::before{content:"? "; color:var(--warn); font-weight:900;}
+.sort-grid{display:grid; gap:.9rem;}
+.sort-card{padding:1rem; border-radius:20px; border:1px solid var(--line); background:linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,.04));}
+.sort-head{display:grid; grid-template-columns:auto 1fr; gap:.8rem; align-items:flex-start;}
+.sort-no{width:2rem; height:2rem; border-radius:999px; display:grid; place-items:center; font-weight:900; background:rgba(255,255,255,.08); border:1px solid var(--line);}
+.sort-head p{margin:.05rem 0 0; color:#eef7fc; font-weight:700;}
+.sort-actions{display:flex; gap:.55rem; flex-wrap:wrap; margin:.85rem 0 .65rem;}
+.sort-btn.selected{background:linear-gradient(135deg, color-mix(in srgb, var(--accent) 20%, transparent), color-mix(in srgb, var(--accent2) 18%, transparent)); border-color:rgba(255,255,255,.18);}
+.sort-card.is-correct{border-color:rgba(159,230,180,.45); background:linear-gradient(180deg, rgba(159,230,180,.11), rgba(255,255,255,.03));}
+.sort-card.is-wrong{border-color:rgba(255,155,153,.45); background:linear-gradient(180deg, rgba(255,155,153,.12), rgba(255,255,255,.03));}
+.sort-feedback{display:none; color:var(--muted);}
+.sort-card.graded .sort-feedback{display:block;}
+.sort-toolbar{display:flex; gap:.75rem; flex-wrap:wrap; align-items:center; margin-top:.95rem;}
+.status-chip{padding:.58rem .82rem; border-radius:999px; background:rgba(255,255,255,.06); border:1px solid var(--line); font-weight:800;}
+.scenario-grid{grid-template-columns:1fr;}
+.scenario-option{justify-content:flex-start; text-align:left; width:100%;}
+.scenario-option.selected{background:linear-gradient(135deg, color-mix(in srgb, var(--accent) 22%, transparent), color-mix(in srgb, var(--accent2) 18%, transparent)); border-color:rgba(255,255,255,.2);}
+.scenario-feedback{margin-top:.9rem; padding:1rem; border-radius:18px; background:rgba(255,255,255,.05); border:1px solid var(--line); color:var(--muted); min-height:66px;}
+.reflection-grid{grid-template-columns:repeat(auto-fit,minmax(280px,1fr));}
+.prompt-card{padding:1rem; border-radius:20px; border:1px solid var(--line); background:linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,.04));}
+.prompt-card h3{margin:.1rem 0 .5rem; font-size:1.03rem;}
+.prompt-card ol,.prompt-card ul{margin:0; padding-left:1.05rem; color:var(--muted)}
+.challenge-box{padding:1rem; border-radius:20px; border:1px dashed rgba(255,255,255,.24); background:rgba(255,255,255,.04); color:#eef7fc; font-weight:700;}
+textarea{width:100%; min-height:130px; resize:vertical; padding:1rem; border-radius:18px; border:1px solid var(--line); background:rgba(6,12,18,.34); color:var(--text); font:inherit; line-height:1.48;}
+textarea::placeholder{color:#a8bfd1}
+textarea:focus-visible, .sort-btn:focus-visible, .scenario-option:focus-visible, .check-btn:focus-visible, .reset-btn:focus-visible{outline:3px solid color-mix(in srgb, var(--accent) 50%, white); outline-offset:2px;}
+details{padding:1rem; border-radius:20px; border:1px solid var(--line); background:rgba(255,255,255,.05);}
+summary{cursor:pointer; font-weight:900;}
+.source-list{margin:.55rem 0 0; padding-left:1.05rem;}
+.source-list li+li{margin-top:.5rem}
+.bottom-dock{position:fixed; left:0; right:0; bottom:12px; padding:0 18px; z-index:1900; pointer-events:none;}
+.bottom-dock-inner{width:min(var(--max),100%); margin:0 auto; display:flex; gap:.65rem; flex-wrap:wrap; justify-content:center; padding:.75rem; border-radius:20px; border:1px solid var(--line); background:rgba(12,24,35,.86); box-shadow:var(--shadow); backdrop-filter:blur(12px); pointer-events:auto;}
+.footer-note{padding:0 18px 20px; color:#c7ddec; font-size:.92rem; text-align:center;}
+@media (max-width: 900px){ .hero-grid{grid-template-columns:1fr;} .hero-art{order:-1} }
+@media (max-width: 640px){ .system-brand{width:100%} .system-nav{justify-content:center;} .bottom-dock{bottom:8px;} }
+@media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} .skip-link{transition:none} }
+
+</style>
+</head>
+<body data-grade="middle">
+<a class="skip-link" href="#main">Skip to lesson</a>
+<div class="progress-shell"><div class="progress-bar" id="progressBar"></div></div>
+<div class="system-nav-wrap"><nav class="system-nav"><a class="system-brand" href="START_HERE_5_Resiliency_Lesson_Plan.html">5. Resiliency Lesson Plan</a><div aria-label="Choose grade band" class="grade-toggle" role="group"><button class="grade-btn" data-grade-choice="middle" type="button">Middle school</button><button class="grade-btn" data-grade-choice="high" type="button">High school</button></div></nav></div>
+<header class="hero">
+ <div class="shell hero-grid">
+  <div class="hero-copy">
+   <span class="eyebrow">History &amp; Critique Story</span>
+   <h1>Chien-Shiung Wu — Prove It, Even If the Credit Travels</h1>
+   <p>Sometimes resilience means doing the hardest proof-work in the room — and keeping your standards even when the spotlight lands somewhere else.</p>
+   <div class="hero-meta"><span class="hero-pill">Story arcade · ages 13–18</span><span class="hero-pill">16–24 min</span><span class="hero-pill">Admire + question</span></div>
+   <div class="tag-row"><span class="tag">proof</span><span class="tag">recognition</span><span class="tag">physics</span></div>
+   <div class="hero-actions">
+    <a class="system-link" href="#timeline">Start the story</a>
+    <a class="system-link" href="#sort">Sort the claims</a>
+    <button class="reset-btn" id="resetLesson" type="button">Reset this lesson</button>
+   </div>
+  </div>
+  <div class="hero-art">
+   <svg aria-label="Poster graphic for Chien-Shiung Wu — Prove It, Even If the Credit Travels" role="img" viewBox="0 0 700 520" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+     <linearGradient id="g" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0%" stop-color="#8fd7ff"></stop>
+      <stop offset="55%" stop-color="#ffd37d"></stop>
+      <stop offset="100%" stop-color="#c9b4ff"></stop>
+     </linearGradient>
+    </defs>
+    <rect fill="#0e1722" height="520" rx="28" width="700" x="0" y="0"></rect>
+    <rect fill="url(#g)" height="484" opacity="0.96" rx="24" width="664" x="18" y="18"></rect>
+    <circle cx="620" cy="92" fill="white" opacity="0.09" r="120"></circle>
+    <circle cx="90" cy="430" fill="white" opacity="0.08" r="130"></circle>
+    
+        <g fill="none" stroke="white" stroke-width="7" opacity="0.23">
+          <ellipse cx="512" cy="256" rx="108" ry="54"></ellipse>
+          <ellipse cx="512" cy="256" rx="108" ry="54" transform="rotate(60 512 256)"></ellipse>
+          <ellipse cx="512" cy="256" rx="108" ry="54" transform="rotate(-60 512 256)"></ellipse>
+        </g>
+        <g fill="white" opacity="0.24">
+          <circle cx="512" cy="256" r="18"></circle>
+          <circle cx="620" cy="256" r="10"></circle>
+          <circle cx="458" cy="344" r="10"></circle>
+          <circle cx="456" cy="168" r="10"></circle>
+        </g>
+        <g stroke="white" stroke-width="6" opacity="0.18" fill="none" stroke-linecap="round">
+          <path d="M388 386 H638"></path>
+          <path d="M388 356 H598"></path>
+        </g>
+        
+    <text fill="rgba(255,255,255,.88)" font-family="Inter,Segoe UI,sans-serif" font-size="22" font-weight="800" x="56" y="78">5. Resiliency Lesson Plan</text>
+    <text fill="rgba(255,255,255,.82)" font-family="Inter,Segoe UI,sans-serif" font-size="20" font-weight="700" x="56" y="118">History &amp; Critique Story • 1936–1978</text>
+    <text fill="white" font-family="Inter,Segoe UI,sans-serif" font-size="52" font-weight="900" letter-spacing="-1.1" x="56" y="170"><tspan x="56" y="170">Chien-Shiung Wu</tspan>
+      <tspan x="56" y="225">— Prove It, Even If</tspan>
+      <tspan x="56" y="280">the Credit Travels</tspan></text>
+    <foreignObject height="150" width="332" x="56" y="353">
+      <div xmlns="http://www.w3.org/1999/xhtml" style="font-family:Inter,Segoe UI,sans-serif; color:rgba(255,255,255,.92); font-size:20px; line-height:1.35; font-weight:600;">Sometimes resilience means doing<br/>the hardest proof-work in the<br/>room — and keeping your standards<br/>even when the spotlight lands<br/>somewhere else.</div>
+    </foreignObject>
+   </svg>
+  </div>
+ </div>
+</header>
+<main id="main">
+  <div class="shell stack">
+    <section class="section" id="overview">
+      <h2>What this lesson helps students practice</h2>
+      <p class="section-lead">This lesson helps students see that resilience can look like rigorous proof-work: taking on a hard test, fixing problems, and staying committed even when recognition is delayed or uneven.</p>
+      <div class="info-grid"><article class="focus-card"><h3>Resilience focus</h3><p>Chien-Shiung Wu’s story is about intellectual courage under pressure. She did not just believe an idea; she helped make it testable, worked through technical problems, and kept pushing until the evidence was strong enough to overturn a major assumption in physics.</p></article><article class="focus-card"><h3>Critical-thinking lens</h3><p>Students should not reduce this to “science was unfair, the end.” A stronger lesson asks how ideas, proof, lab conditions, and public credit interact — and why experimental work is often remembered differently from theoretical work.</p></article><article class="focus-card"><h3>How to use it</h3><p>Follow the parity timeline, sort the claims, choose the best transfer move for a credit problem, and finish by asking what fair recognition should look like when a team proves something world-changing.</p></article></div>
+      <details style="margin-top:1rem"><summary>Teacher move</summary><p style="margin-top:.65rem">Keep the science accessible. Students do not need advanced physics to understand the deeper lesson: hard proof-work, messy equipment, teamwork, and delayed recognition all matter.</p></details>
+    </section>
+
+    <section class="section" id="timeline">
+      <h2>Story timeline</h2>
+      <p class="section-lead">Notice how questioning an accepted idea was only the beginning. The difficult part was building the proof.</p>
+      <div class="timeline"><article class="timeline-card"><span class="timeline-year">1936–1944</span><h3>Build the scientific path</h3><p>Wu came from China to the United States, earned her PhD, taught at Princeton and Columbia, and became a major experimental physicist.</p></article><article class="timeline-card"><span class="timeline-year">1956</span><h3>Take the hard test seriously</h3><p>When Lee and Yang questioned parity conservation, Wu realized the experiment needed to happen fast and found a low-temperature lab at the National Bureau of Standards to run it.</p></article><article class="timeline-card"><span class="timeline-year">Late 1956–1957</span><h3>Work through the impossible-feeling setup</h3><p>Wu and the NBS team dealt with clumsy, leaking equipment, long reset times, and pressure from competing groups before publishing decisive results.</p></article><article class="timeline-card"><span class="timeline-year">After 1957</span><h3>The proof changes physics, recognition arrives unevenly</h3><p>Lee and Yang received the Nobel Prize for the theory, while Wu and the NIST team were overlooked in that prize cycle even though the experiment proved the theory and later earned major honors.</p></article></div>
+    </section>
+
+    <section class="section" id="critique">
+      <h2>Admire it. Question it.</h2>
+      <p class="section-lead">A strong resilience lesson does both. It notices what is admirable and what deserves sharper thinking.</p>
+      <div class="info-grid">
+        <article class="focus-card"><h3>What students can admire</h3><ul><li>She moved quickly without lowering the standard of the proof.</li><li>The team kept going through technical setbacks instead of treating the first equipment problems as the end of the story.</li><li>Wu’s career shows that experimental rigor is a kind of courage students often underrate.</li></ul></article>
+        <article class="focus-card"><h3>What students can question</h3><ul><li>Why do many people remember the theory more easily than the experiment that proved it?</li><li>What happens when teamwork is real but public credit still lands unevenly?</li><li>How can students talk about unfair recognition without erasing the actual science and collaboration?</li></ul></article>
+      </div>
+    </section>
+
+    <section class="section" id="sort">
+      <h2>Sort the statements</h2>
+      <p class="section-lead">For each statement, choose the best label: Resilience Move, Fair Criticism, or Oversimplified Take.</p>
+      <div class="sort-grid"><article class="sort-card" data-answer="resilience">
+   <div class="sort-head"><span class="sort-no">1</span><p>Doing the hard proof-work when everyone wants a quick answer can be a resilience move.</p></div>
+   <div class="sort-actions" role="group" aria-label="Choose label for statement 1">
+    <button class="sort-btn" type="button" data-cat="resilience">Resilience move</button>
+    <button class="sort-btn" type="button" data-cat="criticism">Fair criticism</button>
+    <button class="sort-btn" type="button" data-cat="oversimplified">Oversimplified take</button>
+   </div>
+   <div class="sort-feedback" aria-live="polite">Yes. The lesson here is not just intelligence but disciplined follow-through.</div>
+  </article><article class="sort-card" data-answer="oversimplified">
+   <div class="sort-head"><span class="sort-no">2</span><p>Because Lee and Yang won the Nobel Prize, Wu’s role must have been minor.</p></div>
+   <div class="sort-actions" role="group" aria-label="Choose label for statement 2">
+    <button class="sort-btn" type="button" data-cat="resilience">Resilience move</button>
+    <button class="sort-btn" type="button" data-cat="criticism">Fair criticism</button>
+    <button class="sort-btn" type="button" data-cat="oversimplified">Oversimplified take</button>
+   </div>
+   <div class="sort-feedback" aria-live="polite">That collapses theory and proof into one thing and ignores who made the test decisive.</div>
+  </article><article class="sort-card" data-answer="criticism">
+   <div class="sort-head"><span class="sort-no">3</span><p>It is fair to celebrate the theory and still question why Wu and the NIST team were overlooked in the Nobel recognition.</p></div>
+   <div class="sort-actions" role="group" aria-label="Choose label for statement 3">
+    <button class="sort-btn" type="button" data-cat="resilience">Resilience move</button>
+    <button class="sort-btn" type="button" data-cat="criticism">Fair criticism</button>
+    <button class="sort-btn" type="button" data-cat="oversimplified">Oversimplified take</button>
+   </div>
+   <div class="sort-feedback" aria-live="polite">Exactly. Strong thinking can honor the science and still name the credit issue.</div>
+  </article><article class="sort-card" data-answer="resilience">
+   <div class="sort-head"><span class="sort-no">4</span><p>Late recognition does not erase the importance of the work itself.</p></div>
+   <div class="sort-actions" role="group" aria-label="Choose label for statement 4">
+    <button class="sort-btn" type="button" data-cat="resilience">Resilience move</button>
+    <button class="sort-btn" type="button" data-cat="criticism">Fair criticism</button>
+    <button class="sort-btn" type="button" data-cat="oversimplified">Oversimplified take</button>
+   </div>
+   <div class="sort-feedback" aria-live="polite">Yes. Public attention can lag far behind real contribution.</div>
+  </article></div>
+      <div class="sort-toolbar">
+        <button class="check-btn" id="checkSort" type="button">Check my thinking</button>
+        <span class="status-chip" id="sortStatus">Not checked yet</span>
+      </div>
+    </section>
+
+    <section class="section" id="decision">
+      <h2>Choose the next move</h2>
+      <p class="section-lead">In a group project, two people get the public credit for the idea, but your testing and revision work is what proved the idea actually worked. What is the most resilient next move?</p>
+      <div class="scenario-grid"><button class="scenario-option" type="button" data-feedback="That gives away the very strength that made the project succeed.">Decide testing is less important than ideas and stop doing it carefully next time.</button>
+<button class="scenario-option scenario-best" type="button" data-feedback="Best move. It protects the truth of the work instead of turning the issue into a vague complaint.">Name the work clearly, document the evidence, and push for more accurate credit while still respecting the team.</button>
+<button class="scenario-option" type="button" data-feedback="That may feel like revenge, but it burns trust and learning at the same time.">Undercut the project publicly so nobody gets any credit at all.</button></div>
+      <div class="scenario-feedback" id="scenarioFeedback">Pick one response to see the lesson transfer.</div>
+    </section>
+
+    <section class="section" id="reflect">
+      <h2>Discussion + transfer</h2>
+      <div class="reflection-grid">
+        <article class="prompt-card" data-block="middle"><h3>Middle-school prompts</h3><ul><li>Why might proof-work get less attention than the big idea even when both matter?</li><li>What does this story teach about teamwork in science?</li><li>Why is fixing problems part of success instead of a sign of failure?</li></ul></article>
+        <article class="prompt-card" data-block="high"><h3>High-school prompts</h3><ul><li>How should recognition work when theory and experiment depend on each other but are not valued equally?</li><li>Why does public memory often flatten team science into one or two famous names?</li><li>What kind of resilience is required for careful proof-work that may not look glamorous from the outside?</li></ul></article>
+        <article class="prompt-card"><h3>24-hour challenge</h3><div class="challenge-box">In one group task this week, name the behind-the-scenes work precisely. Give credit to the person doing the testing, fixing, or checking.</div></article>
+      </div>
+      <div class="reflection-grid" style="margin-top:1rem">
+        <article class="prompt-card"><h3>One part of Chien-Shiung Wu’s story I admire is…</h3><textarea placeholder="Write a few honest sentences..."></textarea></article>
+        <article class="prompt-card"><h3>One part of the credit story I think students should examine more seriously is…</h3><textarea placeholder="Write a few honest sentences..."></textarea></article>
+      </div>
+    </section>
+
+    <section class="section" id="sources">
+      <h2>Primary-source trail</h2>
+      <p class="section-lead">These links are here so the lesson stays grounded in real history rather than turning into a simplified motivational speech.</p>
+      <div class="source-card"><h3>Official sources and primary-source trails</h3><ul class="source-list"><li><a href="https://www.nist.gov/blogs/taking-measure/forever-stamp-and-discovery-changed-physics-forever" target="_blank" rel="noreferrer">NIST: A “Forever” Stamp and a Discovery That Changed Physics Forever</a></li><li><a href="https://www.nist.gov/pml/fall-parity/fall-parity-photo-gallery-short-biographies" target="_blank" rel="noreferrer">NIST: The Fall of Parity Photo Gallery with Short Biographies</a></li><li><a href="https://www.unesco.org/en/virtual-science-museum/women-science/chien-shiung-wu" target="_blank" rel="noreferrer">UNESCO: Chien-Shiung Wu</a></li></ul></div>
+    </section>
+  </div>
+</main>
+<div class="bottom-dock">
+<div class="bottom-dock-inner">
+<a class="mini-btn" href="resilience_lessons_hub.html">Story hub</a>
+<a class="mini-btn" href="resilience_curriculum_master_hub.html">All lessons</a>
+<a class="mini-btn" href="resilience_next_level_blueprint.html">Next level plan</a>
+</div>
+</div>
+<div class="footer-note">These history lessons are designed to work as local HTML files. They save only simple progress and grade preference when the browser allows it.</div>
+<script>
+
+(function(){
+  const memoryStore = {};
+  const store = {
+    get(key){ try { return window.localStorage.getItem(key); } catch (err) { return Object.prototype.hasOwnProperty.call(memoryStore,key) ? memoryStore[key] : null; } },
+    set(key, value){ try { window.localStorage.setItem(key, value); } catch (err) { memoryStore[key] = String(value); } }
+  };
+  const GRADE_KEY = 'resilience-global-grade-v2';
+  const STATUS_PREFIX = 'resilience-lesson-status-v2:';
+  const pageId = (window.location.pathname.split('/').pop() || document.title || 'lesson').split('#')[0];
+  function preferredGrade(){
+    try { const param = new URLSearchParams(window.location.search).get('grade'); if(param === 'middle' || param === 'high') return param; } catch (err) {}
+    const stored = store.get(GRADE_KEY);
+    return stored === 'middle' || stored === 'high' ? stored : 'middle';
+  }
+  function decorateInternalLinks(grade){
+    if(grade !== 'middle' && grade !== 'high') return;
+    document.querySelectorAll('a[href]').forEach(link => {
+      const raw = link.getAttribute('href');
+      if(!raw || raw.startsWith('#') || /^https?:/i.test(raw) || /^mailto:/i.test(raw) || /^javascript:/i.test(raw)) return;
+      const parts = raw.split('#');
+      const baseAndQuery = parts[0];
+      const hash = parts[1] ? '#' + parts.slice(1).join('#') : '';
+      const qIndex = baseAndQuery.indexOf('?');
+      const base = qIndex >= 0 ? baseAndQuery.slice(0, qIndex) : baseAndQuery;
+      const query = qIndex >= 0 ? baseAndQuery.slice(qIndex + 1) : '';
+      if(!/\.html$/i.test(base)) return;
+      const params = new URLSearchParams(query);
+      params.set('grade', grade);
+      link.setAttribute('href', base + '?' + params.toString() + hash);
+    });
+  }
+  function setGrade(grade){
+    if(grade !== 'middle' && grade !== 'high') return;
+    store.set(GRADE_KEY, grade);
+    document.body.setAttribute('data-grade', grade);
+    document.querySelectorAll('[data-grade-choice]').forEach(btn => {
+      const active = btn.getAttribute('data-grade-choice') === grade;
+      btn.classList.toggle('active', active);
+      btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+    });
+    decorateInternalLinks(grade);
+  }
+  function initGrade(){
+    const grade = preferredGrade();
+    setGrade(grade);
+    document.querySelectorAll('[data-grade-choice]').forEach(btn => btn.addEventListener('click', () => setGrade(btn.getAttribute('data-grade-choice'))));
+  }
+  function updateProgressBar(){
+    const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = scrollable > 0 ? Math.min(100, Math.max(0, window.scrollY / scrollable * 100)) : 0;
+    const bar = document.getElementById('progressBar');
+    if(bar) bar.style.width = pct + '%';
+  }
+  function initSort(){
+    document.querySelectorAll('.sort-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const card = btn.closest('.sort-card');
+        card.querySelectorAll('.sort-btn').forEach(b => b.classList.remove('selected'));
+        btn.classList.add('selected');
+        card.dataset.selected = btn.dataset.cat;
+        card.classList.remove('is-correct','is-wrong');
+        card.classList.remove('graded');
+        const status = document.getElementById('sortStatus');
+        if(status) status.textContent = 'Selections updated';
+      });
+    });
+    const check = document.getElementById('checkSort');
+    if(check) check.addEventListener('click', () => {
+      let correct = 0;
+      const cards = Array.from(document.querySelectorAll('.sort-card'));
+      cards.forEach(card => {
+        const selected = card.dataset.selected || '';
+        const answer = card.dataset.answer || '';
+        card.classList.add('graded');
+        card.classList.toggle('is-correct', selected && selected === answer);
+        card.classList.toggle('is-wrong', !!selected && selected !== answer);
+        if(selected === answer) correct += 1;
+      });
+      const status = document.getElementById('sortStatus');
+      if(status) status.textContent = `${correct}/${cards.length} labels matched the lesson model`;
+      saveStatus();
+    });
+  }
+  function initScenario(){
+    const feedback = document.getElementById('scenarioFeedback');
+    document.querySelectorAll('.scenario-option').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.scenario-option').forEach(b => b.classList.remove('selected'));
+        btn.classList.add('selected');
+        if(feedback) feedback.textContent = btn.dataset.feedback || '';
+        saveStatus();
+      });
+    });
+  }
+  function computeStatus(){
+    const textareas = Array.from(document.querySelectorAll('textarea'));
+    const filled = textareas.filter(el => (el.value || '').trim().length > 0).length;
+    const anySort = Array.from(document.querySelectorAll('.sort-card')).some(card => !!card.dataset.selected);
+    const anyScenario = !!document.querySelector('.scenario-option.selected');
+    if(filled >= 2 && anySort && anyScenario) return 'complete';
+    if(filled >= 1 || anySort || anyScenario) return 'started';
+    return 'new';
+  }
+  function saveStatus(){
+    store.set(STATUS_PREFIX + pageId, computeStatus());
+  }
+  function initTextareas(){
+    document.querySelectorAll('textarea').forEach((area, idx) => {
+      const key = `${pageId}:textarea:${idx}`;
+      const saved = store.get(key);
+      if(saved) area.value = saved;
+      area.addEventListener('input', () => {
+        store.set(key, area.value);
+        saveStatus();
+      });
+    });
+  }
+  function initReset(){
+    const btn = document.getElementById('resetLesson');
+    if(!btn) return;
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('textarea').forEach((area, idx) => {
+        area.value = '';
+        store.set(`${pageId}:textarea:${idx}`, '');
+      });
+      document.querySelectorAll('.sort-card').forEach(card => {
+        delete card.dataset.selected;
+        card.classList.remove('graded','is-correct','is-wrong');
+        card.querySelectorAll('.sort-btn').forEach(b => b.classList.remove('selected'));
+      });
+      document.querySelectorAll('.scenario-option').forEach(b => b.classList.remove('selected'));
+      const feedback = document.getElementById('scenarioFeedback');
+      if(feedback) feedback.textContent = 'Pick one response to see the lesson transfer.';
+      const status = document.getElementById('sortStatus');
+      if(status) status.textContent = 'Not checked yet';
+      store.set(STATUS_PREFIX + pageId, 'new');
+    });
+  }
+  initGrade();
+  initSort();
+  initScenario();
+  initTextareas();
+  initReset();
+  window.addEventListener('scroll', updateProgressBar, {passive:true});
+  window.addEventListener('load', updateProgressBar);
+  saveStatus();
+})();
+
+</script>
+</body>
+</html>

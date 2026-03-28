@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Billie Jean King — Take the Match, Change the Rules | 5. Resiliency Lesson Plan</title>
+<style>
+:root{
+  --bg:#07111a; --bg2:#122236; --card:#14283d; --card2:rgba(255,255,255,.07);
+  --text:#eef7fc; --muted:#c7ddec; --line:rgba(255,255,255,.12); --accent:#8fd7ff; --accent2:#ffd37d; --accent3:#c9b4ff;
+  --good:#9fe6b4; --warn:#ffd98a; --bad:#ff9b99; --shadow:0 20px 48px rgba(0,0,0,.28); --radius:24px; --max:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0; color:var(--text); font-family:Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background:radial-gradient(circle at top right, color-mix(in srgb, var(--accent) 16%, transparent), transparent 28%), radial-gradient(circle at top left, color-mix(in srgb, var(--accent2) 14%, transparent), transparent 22%), linear-gradient(180deg, var(--bg), var(--bg2) 34%, #0b1622 100%); line-height:1.58; padding-bottom:88px; scroll-padding-top:110px;}
+a{color:inherit}
+img,svg{display:block; max-width:100%}
+.skip-link{position:fixed; left:12px; top:10px; z-index:2200; padding:.75rem 1rem; border-radius:999px; background:#fff; color:#09131d; font-weight:900; text-decoration:none; transform:translateY(-140%); transition:transform .18s ease; box-shadow:var(--shadow);}
+.skip-link:focus{transform:translateY(0)}
+.progress-shell{position:fixed; inset:0 0 auto 0; height:8px; background:rgba(255,255,255,.06); z-index:2100;}
+.progress-bar{height:100%; width:0%; background:linear-gradient(90deg,var(--accent),var(--accent2),var(--accent3)); border-radius:999px;}
+.system-nav-wrap{padding:18px 18px 0; position:sticky; top:8px; z-index:2000;}
+.system-nav{width:min(var(--max), 100%); margin:0 auto; display:flex; gap:.6rem; flex-wrap:wrap; align-items:center; justify-content:space-between; padding:.8rem; border-radius:20px; background:rgba(10,21,31,.84); border:1px solid var(--line); box-shadow:var(--shadow); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px);}
+.system-brand{display:flex; align-items:center; gap:.55rem; font-weight:900; color:#eaf6ff;}
+.system-brand::before{content:""; width:.78rem; height:.78rem; border-radius:999px; background:linear-gradient(135deg,var(--accent),var(--accent2));}
+.nav-links{display:flex; gap:.6rem; flex-wrap:wrap; align-items:center;}
+.system-link,.grade-btn,.mini-btn,.check-btn,.reset-btn,.scenario-option,.sort-btn{display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:.78rem 1rem; border-radius:16px; text-decoration:none; font-weight:800; font:inherit; border:1px solid var(--line); background:rgba(255,255,255,.06); color:var(--text); cursor:pointer;}
+.system-link:hover,.system-link:focus-visible,.grade-btn:hover,.grade-btn:focus-visible,.mini-btn:hover,.mini-btn:focus-visible,.check-btn:hover,.reset-btn:hover,.scenario-option:hover,.sort-btn:hover{background:rgba(255,255,255,.11); outline:none}
+.grade-toggle{display:flex; gap:.5rem; flex-wrap:wrap;}
+.grade-btn.active{background:linear-gradient(135deg, color-mix(in srgb, var(--accent) 24%, transparent), color-mix(in srgb, var(--accent2) 22%, transparent)); border-color:rgba(255,255,255,.18);}
+.shell{width:min(var(--max), 100%); margin:0 auto;}
+.hero{padding:26px 18px 22px;}
+.hero-grid{display:grid; gap:1rem; grid-template-columns:1.04fr .96fr; align-items:stretch;}
+.hero-copy,.hero-art,.section{padding:1.15rem; border-radius:26px; border:1px solid var(--line); background:linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.04)); box-shadow:var(--shadow);}
+.eyebrow{display:inline-flex; align-items:center; gap:.55rem; padding:.45rem .82rem; border-radius:999px; background:rgba(255,255,255,.06); border:1px solid var(--line); color:#eaf6ff; font-size:.92rem; font-weight:800; width:max-content;}
+.eyebrow::before{content:""; width:.72rem; height:.72rem; border-radius:999px; background:linear-gradient(135deg,var(--accent),var(--accent2));}
+h1{margin:.85rem 0 .45rem; font-size:clamp(2.05rem, 4.9vw, 4.1rem); line-height:1.03; letter-spacing:-.03em; max-width:12ch;}
+.hero-copy p{margin:0; color:#d8e9f5; font-size:clamp(1rem, 2.1vw, 1.1rem); max-width:60ch;}
+.hero-meta{display:flex; gap:.7rem; flex-wrap:wrap; margin:1rem 0 .8rem;}
+.hero-pill,.tag{padding:.62rem .82rem; border-radius:999px; background:rgba(255,255,255,.06); border:1px solid var(--line); color:#eaf6ff; font-weight:800;}
+.tag-row{display:flex; gap:.55rem; flex-wrap:wrap; margin-top:.85rem}
+.hero-actions{display:flex; gap:.75rem; flex-wrap:wrap; margin-top:1rem;}
+main{padding:0 18px 42px;}
+.quick-nav{position:sticky; top:90px; z-index:1500; padding:0 18px 10px;}
+.quick-nav-inner{width:min(var(--max), 100%); margin:0 auto; display:flex; gap:.65rem; flex-wrap:wrap; padding:.8rem; border-radius:20px; border:1px solid var(--line); background:rgba(12,24,35,.86); box-shadow:var(--shadow); backdrop-filter: blur(12px);}
+.mini-btn{min-height:40px; padding:.62rem .86rem; font-size:.94rem;}
+.stack{display:grid; gap:1rem;}
+.section h2{margin:.1rem 0 .38rem; font-size:clamp(1.36rem, 3vw, 1.96rem);}
+.section p{margin:0; color:var(--muted)}
+.section-lead{margin:.2rem 0 .95rem !important; max-width:74ch;}
+[data-block]{display:none;}
+body[data-grade="middle"] [data-block="middle"]{display:block;}
+body[data-grade="high"] [data-block="high"]{display:block;}
+.info-grid,.two-col,.scenario-grid,.reflection-grid,.footer-grid{display:grid; gap:1rem;}
+.info-grid{grid-template-columns:repeat(auto-fit,minmax(230px,1fr));}
+.two-col{grid-template-columns:repeat(auto-fit,minmax(260px,1fr));}
+.timeline{display:grid; gap:.95rem; grid-template-columns:repeat(auto-fit,minmax(210px,1fr));}
+.timeline-card,.note-card,.focus-card,.source-card,.footer-card{padding:1rem; border-radius:20px; border:1px solid var(--line); background:linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,.04));}
+.timeline-year{display:inline-flex; padding:.38rem .65rem; border-radius:999px; background:rgba(255,255,255,.08); border:1px solid var(--line); font-weight:900; color:#fff; font-size:.92rem; margin-bottom:.6rem;}
+.timeline-card h3,.note-card h3,.focus-card h3,.source-card h3,.footer-card h3{margin:.15rem 0 .35rem; font-size:1.08rem;}
+.timeline-card p,.note-card p,.focus-card p,.source-card p,.footer-card p{margin:0; color:var(--muted)}
+.bullet-card{padding:1rem; border-radius:20px; border:1px solid var(--line); background:linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,.04));}
+.bullet-card h3{margin:.15rem 0 .5rem; font-size:1.05rem;}
+.bullet-card ul{margin:0; padding-left:1.1rem; color:var(--muted)}
+.bullet-card li + li{margin-top:.55rem}
+.label-good{color:#f7fff8;}
+.label-good::before{content:"✓ "; color:var(--good); font-weight:900;}
+.label-crit::before{content:"? "; color:var(--warn); font-weight:900;}
+.sort-grid{display:grid; gap:.9rem;}
+.sort-card{padding:1rem; border-radius:20px; border:1px solid var(--line); background:linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,.04));}
+.sort-head{display:grid; grid-template-columns:auto 1fr; gap:.8rem; align-items:flex-start;}
+.sort-no{width:2rem; height:2rem; border-radius:999px; display:grid; place-items:center; font-weight:900; background:rgba(255,255,255,.08); border:1px solid var(--line);}
+.sort-head p{margin:.05rem 0 0; color:#eef7fc; font-weight:700;}
+.sort-actions{display:flex; gap:.55rem; flex-wrap:wrap; margin:.85rem 0 .65rem;}
+.sort-btn.selected{background:linear-gradient(135deg, color-mix(in srgb, var(--accent) 20%, transparent), color-mix(in srgb, var(--accent2) 18%, transparent)); border-color:rgba(255,255,255,.18);}
+.sort-card.is-correct{border-color:rgba(159,230,180,.45); background:linear-gradient(180deg, rgba(159,230,180,.11), rgba(255,255,255,.03));}
+.sort-card.is-wrong{border-color:rgba(255,155,153,.45); background:linear-gradient(180deg, rgba(255,155,153,.12), rgba(255,255,255,.03));}
+.sort-feedback{display:none; color:var(--muted);}
+.sort-card.graded .sort-feedback{display:block;}
+.sort-toolbar{display:flex; gap:.75rem; flex-wrap:wrap; align-items:center; margin-top:.95rem;}
+.status-chip{padding:.58rem .82rem; border-radius:999px; background:rgba(255,255,255,.06); border:1px solid var(--line); font-weight:800;}
+.scenario-grid{grid-template-columns:1fr;}
+.scenario-option{justify-content:flex-start; text-align:left; width:100%;}
+.scenario-option.selected{background:linear-gradient(135deg, color-mix(in srgb, var(--accent) 22%, transparent), color-mix(in srgb, var(--accent2) 18%, transparent)); border-color:rgba(255,255,255,.2);}
+.scenario-feedback{margin-top:.9rem; padding:1rem; border-radius:18px; background:rgba(255,255,255,.05); border:1px solid var(--line); color:var(--muted); min-height:66px;}
+.reflection-grid{grid-template-columns:repeat(auto-fit,minmax(280px,1fr));}
+.prompt-card{padding:1rem; border-radius:20px; border:1px solid var(--line); background:linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,.04));}
+.prompt-card h3{margin:.1rem 0 .5rem; font-size:1.03rem;}
+.prompt-card ol,.prompt-card ul{margin:0; padding-left:1.05rem; color:var(--muted)}
+.challenge-box{padding:1rem; border-radius:20px; border:1px dashed rgba(255,255,255,.24); background:rgba(255,255,255,.04); color:#eef7fc; font-weight:700;}
+textarea{width:100%; min-height:130px; resize:vertical; padding:1rem; border-radius:18px; border:1px solid var(--line); background:rgba(6,12,18,.34); color:var(--text); font:inherit; line-height:1.48;}
+textarea::placeholder{color:#a8bfd1}
+textarea:focus-visible, .sort-btn:focus-visible, .scenario-option:focus-visible, .check-btn:focus-visible, .reset-btn:focus-visible{outline:3px solid color-mix(in srgb, var(--accent) 50%, white); outline-offset:2px;}
+details{padding:1rem; border-radius:20px; border:1px solid var(--line); background:rgba(255,255,255,.05);}
+summary{cursor:pointer; font-weight:900;}
+.source-list{margin:.55rem 0 0; padding-left:1.08rem; color:var(--muted);}
+.source-list li + li{margin-top:.45rem}
+.bottom-dock{position:sticky; bottom:10px; z-index:1200; padding:0 18px;}
+.bottom-dock-inner{width:min(var(--max), 100%); margin:0 auto; display:flex; gap:.6rem; flex-wrap:wrap; padding:.75rem; border-radius:20px; border:1px solid var(--line); background:rgba(10,21,31,.88); box-shadow:var(--shadow);}
+.footer-note{color:#c7ddec; font-size:.93rem; width:min(var(--max), 100%); margin:0 auto; padding:0 18px 18px;}
+@media (max-width: 920px){
+  .hero-grid{grid-template-columns:1fr;}
+}
+@media (max-width: 760px){
+  .system-nav{justify-content:flex-start}
+  .quick-nav{top:126px}
+}
+@media (max-width: 600px){
+  .system-brand{width:100%}
+  h1{max-width:none}
+  .hero-copy,.hero-art,.section{padding:1rem}
+  .sort-actions{flex-direction:column;}
+  .sort-btn{width:100%; justify-content:flex-start;}
+}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  *{transition:none !important; animation:none !important}
+}
+</style>
+</head>
+<body data-grade="middle">
+<div aria-hidden="true" class="progress-shell"><div class="progress-bar" id="progressBar"></div></div>
+<a class="skip-link" href="#main">Skip to lesson</a>
+<div class="system-nav-wrap"><nav class="system-nav"><span class="system-brand">5. Resiliency Lesson Plan</span><a class="system-link" href="START_HERE_5_Resiliency_Lesson_Plan.html">Start</a><a class="system-link" href="resilience_curriculum_master_hub.html">Browse All</a><a class="system-link" href="resilience_lessons_hub.html">Story Arcade</a><a class="system-link" href="resilience_next_level_blueprint.html">Next Level Plan</a><div aria-label="Choose grade band" class="grade-toggle" role="group"><button class="grade-btn" data-grade-choice="middle" type="button">Middle school</button><button class="grade-btn" data-grade-choice="high" type="button">High school</button></div></nav></div>
+<header class="hero">
+<div class="shell hero-grid">
+<div class="hero-copy">
+<span class="eyebrow">History &amp; Critique Story</span>
+<h1>Billie Jean King — Take the Match, Change the Rules</h1>
+<p>Resilience was not just winning one famous match. It was organizing, demanding parity, and using a platform to change the system.</p>
+<div class="hero-meta">
+<span class="hero-pill">Story arcade · ages 12–18</span>
+<span class="hero-pill">15–22 min</span>
+<span class="hero-pill">Admire + question</span>
+</div>
+<div class="tag-row"><span class="tag">advocacy</span><span class="tag">preparation</span><span class="tag">fairness</span></div>
+<div class="hero-actions">
+<a class="system-link" href="#timeline">Start the story</a>
+<a class="system-link" href="#sort">Sort the claims</a>
+<button class="reset-btn" id="resetLesson" type="button">Reset this lesson</button>
+</div>
+</div>
+<div class="hero-art"><svg aria-label="Poster graphic for Billie Jean King — Take the Match, Change the Rules" role="img" viewbox="0 0 700 520" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<lineargradient id="g" x1="0" x2="1" y1="0" y2="1">
+<stop offset="0%" stop-color="#8fd7ff"></stop>
+<stop offset="55%" stop-color="#ffd37d"></stop>
+<stop offset="100%" stop-color="#c9b4ff"></stop>
+</lineargradient>
+</defs>
+<rect fill="#0e1722" height="520" rx="28" width="700" x="0" y="0"></rect>
+<rect fill="url(#g)" height="484" opacity="0.96" rx="24" width="664" x="18" y="18"></rect>
+<circle cx="620" cy="92" fill="white" opacity="0.09" r="120"></circle>
+<circle cx="90" cy="430" fill="white" opacity="0.08" r="130"></circle>
+<g fill="none" opacity="0.23" stroke="white" stroke-linecap="round" stroke-width="6">
+<rect height="190" rx="24" width="190" x="412" y="168"></rect>
+<line x1="507" x2="507" y1="168" y2="358"></line>
+<line x1="412" x2="602" y1="263" y2="263"></line>
+<line x1="452" x2="452" y1="168" y2="358"></line>
+<line x1="562" x2="562" y1="168" y2="358"></line>
+<circle cx="622" cy="216" r="22"></circle>
+</g>
+<text fill="rgba(255,255,255,.88)" font-family="Inter,Segoe UI,sans-serif" font-size="22" font-weight="800" x="56" y="78">5. Resiliency Lesson Plan</text>
+<text fill="rgba(255,255,255,.82)" font-family="Inter,Segoe UI,sans-serif" font-size="20" font-weight="700" x="56" y="118">History &amp; Critique Story</text>
+<text fill="white" font-family="Inter,Segoe UI,sans-serif" font-size="54" font-weight="900" letter-spacing="-1.3" x="56" y="170"><tspan x="56" y="170">Billie Jean King</tspan><tspan x="56" y="228">Take the Match, Change the Rules</tspan></text>
+<foreignobject height="124" width="310" x="56" y="268">
+<div style="font-family:Inter,Segoe UI,sans-serif; color:rgba(255,255,255,.92); font-size:20px; line-height:1.35; font-weight:600;" xmlns="http://www.w3.org/1999/xhtml">Resilience was not just winning one famous match. It was organizing, demanding parity, and using a platform to change the system.</div>
+</foreignobject>
+<rect fill="rgba(7,17,26,.32)" height="46" rx="22" stroke="rgba(255,255,255,.18)" width="236" x="56" y="432"></rect>
+<text fill="white" font-family="Inter,Segoe UI,sans-serif" font-size="22" font-weight="800" x="76" y="462">Admire it. Question it.</text>
+</svg></div>
+</div>
+</header>
+<div class="quick-nav">
+<div class="quick-nav-inner">
+<a class="mini-btn" href="#overview">Overview</a>
+<a class="mini-btn" href="#timeline">Timeline</a>
+<a class="mini-btn" href="#lens">Admire / Question</a>
+<a class="mini-btn" href="#sort">Sort</a>
+<a class="mini-btn" href="#decision">Decision</a>
+<a class="mini-btn" href="#reflect">Reflect</a>
+</div>
+</div>
+<main id="main">
+<div class="shell stack">
+<section class="section" id="overview">
+<h2>What this lesson helps students practice</h2>
+<p class="section-lead">What if the biggest test is not the match itself, but whether you use success to change the rules?</p>
+<div class="info-grid">
+<article class="focus-card"><h3>Resilience focus</h3><p>This lesson shows resilience as preparation plus advocacy. Billie Jean King did not only bounce back from pressure; she used pressure moments to push for structural change.</p></article>
+<article class="focus-card"><h3>High-school lens</h3><p>High-school students can examine how media often reduces her to the “Battle of the Sexes,” even though organizing, equal-prize advocacy, and the Original 9 were the deeper story.</p></article>
+<article class="focus-card"><h3>How to use it</h3><p>Move through the short timeline, sort the claims, choose one leadership response, and end by asking whether success should stay personal or become something larger.</p></article>
+</div>
+<details style="margin-top:1rem"><summary>Teacher move</summary><p style="margin-top:.65rem">Useful when students think leadership means “standing out.” This lesson helps them see leadership as leverage: using credibility, teammates, and timing to change unfair rules.</p></details>
+</section>
+<section class="section" id="timeline">
+<h2>Story timeline</h2>
+<p class="section-lead">The goal is not to memorize every date. The goal is to notice where persistence, barriers, choices, and consequences show up.</p>
+<div class="timeline"><article class="timeline-card"><span class="timeline-year">1970</span><h3>The Original 9</h3><p>King and eight other women signed symbolic $1 contracts and helped launch a separate women’s tour to protest unequal prize money.</p></article><article class="timeline-card"><span class="timeline-year">1971–1972</span><h3>Success reveals the gap</h3><p>King became the first woman athlete to earn over $100,000 in a year, then saw that the women’s U.S. Open champion still earned less than the men’s champion.</p></article><article class="timeline-card"><span class="timeline-year">1973</span><h3>Parity fight and public pressure</h3><p>She lobbied for equal prize money at the U.S. Open and later that year beat Bobby Riggs in the heavily watched “Battle of the Sexes.”</p></article><article class="timeline-card"><span class="timeline-year">After 1973</span><h3>Build beyond one match</h3><p>Her work continued through the Women’s Tennis Association, the Women’s Sports Foundation, and broader equality advocacy.</p></article></div>
+</section>
+<section class="section" id="lens">
+<h2>Admire it. Question it.</h2>
+<p class="section-lead">A strong resilience lesson does both. It notices what is admirable and what deserves sharper thinking.</p>
+<div class="two-col">
+<article class="bullet-card"><h3 class="label-good">What students can admire</h3><ul><li>She used visibility to change conditions for other people, not only herself.</li><li>She prepared for pressure instead of pretending the pressure did not matter.</li><li>She treated fairness as a team project, not a solo brand.</li></ul></article>
+<article class="bullet-card"><h3 class="label-crit">What students can question</h3><ul><li>Reducing her story to one TV match hides the organizing that made lasting change possible.</li><li>It is fair to ask why women often had to prove worth in men’s terms before being believed.</li><li>The Original 9 and other organizers matter too; the stronger story is collective.</li></ul></article>
+</div>
+<div class="tag-row" style="margin-top:1rem"><span class="tag">Not hero worship</span><span class="tag">Not cheap takedowns</span><span class="tag">Accurate admiration</span></div>
+</section>
+<section class="section" id="sort">
+<h2>Sort the statements</h2>
+<p class="section-lead">For each statement, choose the best label: Resilience Move, Fair Criticism, or Oversimplified Take.</p>
+<div class="sort-grid"><article class="sort-card" data-answer="resilience">
+<div class="sort-head"><span class="sort-no">1</span><p>Using your platform to change unfair rules is a resilience move.</p></div>
+<div aria-label="Choose label for statement 1" class="sort-actions" role="group">
+<button class="sort-btn" data-cat="resilience" type="button">Resilience move</button>
+<button class="sort-btn" data-cat="criticism" type="button">Fair criticism</button>
+<button class="sort-btn" data-cat="oversimplified" type="button">Oversimplified take</button>
+</div>
+<div aria-live="polite" class="sort-feedback">That turns personal success into shared progress.</div>
+</article><article class="sort-card" data-answer="oversimplified">
+<div class="sort-head"><span class="sort-no">2</span><p>Billie Jean King’s story is basically one celebrity exhibition match.</p></div>
+<div aria-label="Choose label for statement 2" class="sort-actions" role="group">
+<button class="sort-btn" data-cat="resilience" type="button">Resilience move</button>
+<button class="sort-btn" data-cat="criticism" type="button">Fair criticism</button>
+<button class="sort-btn" data-cat="oversimplified" type="button">Oversimplified take</button>
+</div>
+<div aria-live="polite" class="sort-feedback">That leaves out the organizing and policy change around equal pay.</div>
+</article><article class="sort-card" data-answer="criticism">
+<div class="sort-head"><span class="sort-no">3</span><p>It is fair to notice that the Original 9 helped create the change too.</p></div>
+<div aria-label="Choose label for statement 3" class="sort-actions" role="group">
+<button class="sort-btn" data-cat="resilience" type="button">Resilience move</button>
+<button class="sort-btn" data-cat="criticism" type="button">Fair criticism</button>
+<button class="sort-btn" data-cat="oversimplified" type="button">Oversimplified take</button>
+</div>
+<div aria-live="polite" class="sort-feedback">The fuller story is stronger than a one-star version.</div>
+</article><article class="sort-card" data-answer="oversimplified">
+<div class="sort-head"><span class="sort-no">4</span><p>If the system is unfair, private success is enough and no organizing is needed.</p></div>
+<div aria-label="Choose label for statement 4" class="sort-actions" role="group">
+<button class="sort-btn" data-cat="resilience" type="button">Resilience move</button>
+<button class="sort-btn" data-cat="criticism" type="button">Fair criticism</button>
+<button class="sort-btn" data-cat="oversimplified" type="button">Oversimplified take</button>
+</div>
+<div aria-live="polite" class="sort-feedback">That treats structural problems like personal ones.</div>
+</article><article class="sort-card" data-answer="resilience">
+<div class="sort-head"><span class="sort-no">5</span><p>Preparing hard because others are counting on you can be a resilience move.</p></div>
+<div aria-label="Choose label for statement 5" class="sort-actions" role="group">
+<button class="sort-btn" data-cat="resilience" type="button">Resilience move</button>
+<button class="sort-btn" data-cat="criticism" type="button">Fair criticism</button>
+<button class="sort-btn" data-cat="oversimplified" type="button">Oversimplified take</button>
+</div>
+<div aria-live="polite" class="sort-feedback">Pressure can become purpose when the mission is bigger than ego.</div>
+</article><article class="sort-card" data-answer="criticism">
+<div class="sort-head"><span class="sort-no">6</span><p>Asking why women had to “prove it on TV” is fair criticism.</p></div>
+<div aria-label="Choose label for statement 6" class="sort-actions" role="group">
+<button class="sort-btn" data-cat="resilience" type="button">Resilience move</button>
+<button class="sort-btn" data-cat="criticism" type="button">Fair criticism</button>
+<button class="sort-btn" data-cat="oversimplified" type="button">Oversimplified take</button>
+</div>
+<div aria-live="polite" class="sort-feedback">That question looks at the system, not just the spectacle.</div>
+</article></div>
+<div class="sort-toolbar">
+<button class="check-btn" id="checkSort" type="button">Check my thinking</button>
+<span class="status-chip" id="sortStatus">Not checked yet</span>
+</div>
+</section>
+<section class="section" id="decision">
+<h2>Choose the next move</h2>
+<p class="section-lead">Your team finally gets recognition, but the club rules still disadvantage younger members. What is the most resilient next move?</p>
+<div class="scenario-grid"><button class="scenario-option" data-feedback="That protects your moment but leaves the unfair rule in place." type="button">Keep the recognition private. You earned it, so the system is not your problem.</button><button class="scenario-option scenario-best" data-feedback="Best move. This mirrors the Billie Jean lesson: success can become leverage for fairness." type="button">Use your credibility with teammates to propose a fairer rule change and bring others with you.</button><button class="scenario-option" data-feedback="Anger can be understandable, but a plan usually changes more than a blast does." type="button">Call everyone hypocrites immediately and burn the bridge before you have a plan.</button></div>
+<div class="scenario-feedback" id="scenarioFeedback">Pick one response to see the lesson transfer.</div>
+</section>
+<section class="section" id="reflect">
+<h2>Discussion + transfer</h2>
+<div class="reflection-grid">
+<article class="prompt-card" data-block="middle"><h3>Middle-school prompts</h3><ul><li>Why is it stronger to help change a rule than to win once under the bad rule?</li><li>What does this story teach about teammates and backup?</li><li>Why do you think one famous match gets remembered more than years of organizing?</li></ul></article>
+<article class="prompt-card" data-block="high"><h3>High-school prompts</h3><ul><li>How does media spectacle sometimes hide the slower work of equality?</li><li>What does this story suggest about the relationship between excellence and advocacy?</li><li>Where is the line between using a platform and being reduced to the platform?</li></ul></article>
+<article class="prompt-card"><h3>24-hour challenge</h3><div class="challenge-box">Choose one small space you are part of this week. Notice one rule, habit, or routine that feels unfair and sketch one realistic change.</div></article>
+</div>
+<div class="reflection-grid" style="margin-top:1rem">
+<article class="prompt-card"><h3>One part of the story I admire is…</h3><textarea placeholder="Write a few honest sentences..."></textarea></article>
+<article class="prompt-card"><h3>One part of the story I think deserves a second look is…</h3><textarea placeholder="Write a few honest sentences..."></textarea></article>
+</div>
+</section>
+<section class="section" id="sources">
+<h2>Primary-source trail</h2>
+<p class="section-lead">These links are here so the lesson stays grounded in real history rather than turning into a simplified motivational speech.</p>
+<div class="source-card"><h3>Official sources and primary-source trails</h3><ul class="source-list"><li><a href="https://www.billiejeanking.com/equality/" rel="noreferrer" target="_blank">Billie Jean King: Women’s Equal Rights in Sports</a></li><li><a href="https://www.tennisfame.com/hall-of-famers/inductees/billie-jean-king" rel="noreferrer" target="_blank">International Tennis Hall of Fame: Billie Jean King</a></li><li><a href="https://www.usopen.org/en_US/news/articles/2023-03-14/2023_us_open_to_celebrate_50_years_of_equal_prize_money.html" rel="noreferrer" target="_blank">US Open: 50 years of equal prize money</a></li></ul></div>
+</section>
+</div>
+</main>
+<div class="bottom-dock">
+<div class="bottom-dock-inner">
+<a class="mini-btn" href="resilience_lessons_hub.html">Story hub</a>
+<a class="mini-btn" href="resilience_curriculum_master_hub.html">All lessons</a>
+<a class="mini-btn" href="resilience_next_level_blueprint.html">Next level plan</a>
+</div>
+</div>
+<div class="footer-note">These history lessons are designed to work as local HTML files. They save only simple progress and grade preference when the browser allows it.</div>
+<script>
+(function(){
+  const memoryStore = {};
+  const store = {
+    get(key){ try { return window.localStorage.getItem(key); } catch (err) { return Object.prototype.hasOwnProperty.call(memoryStore,key) ? memoryStore[key] : null; } },
+    set(key, value){ try { window.localStorage.setItem(key, value); } catch (err) { memoryStore[key] = String(value); } }
+  };
+  const GRADE_KEY = 'resilience-global-grade-v2';
+  const STATUS_PREFIX = 'resilience-lesson-status-v2:';
+  const pageId = (window.location.pathname.split('/').pop() || document.title || 'lesson').split('#')[0];
+  function preferredGrade(){
+    try { const param = new URLSearchParams(window.location.search).get('grade'); if(param === 'middle' || param === 'high') return param; } catch (err) {}
+    const stored = store.get(GRADE_KEY);
+    return stored === 'middle' || stored === 'high' ? stored : 'middle';
+  }
+  function decorateInternalLinks(grade){
+    if(grade !== 'middle' && grade !== 'high') return;
+    document.querySelectorAll('a[href]').forEach(link => {
+      const raw = link.getAttribute('href');
+      if(!raw || raw.startsWith('#') || /^https?:/i.test(raw) || /^mailto:/i.test(raw) || /^javascript:/i.test(raw)) return;
+      const parts = raw.split('#');
+      const baseAndQuery = parts[0];
+      const hash = parts[1] ? '#' + parts.slice(1).join('#') : '';
+      const qIndex = baseAndQuery.indexOf('?');
+      const base = qIndex >= 0 ? baseAndQuery.slice(0, qIndex) : baseAndQuery;
+      const query = qIndex >= 0 ? baseAndQuery.slice(qIndex + 1) : '';
+      if(!/\.html$/i.test(base)) return;
+      const params = new URLSearchParams(query);
+      params.set('grade', grade);
+      link.setAttribute('href', base + '?' + params.toString() + hash);
+    });
+  }
+  function setGrade(grade){
+    if(grade !== 'middle' && grade !== 'high') return;
+    store.set(GRADE_KEY, grade);
+    document.body.setAttribute('data-grade', grade);
+    document.querySelectorAll('[data-grade-choice]').forEach(btn => {
+      const active = btn.getAttribute('data-grade-choice') === grade;
+      btn.classList.toggle('active', active);
+      btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+    });
+    decorateInternalLinks(grade);
+  }
+  function initGrade(){
+    const grade = preferredGrade();
+    setGrade(grade);
+    document.querySelectorAll('[data-grade-choice]').forEach(btn => btn.addEventListener('click', () => setGrade(btn.getAttribute('data-grade-choice'))));
+  }
+  function updateProgressBar(){
+    const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = scrollable > 0 ? Math.min(100, Math.max(0, window.scrollY / scrollable * 100)) : 0;
+    const bar = document.getElementById('progressBar');
+    if(bar) bar.style.width = pct + '%';
+  }
+  function initSort(){
+    document.querySelectorAll('.sort-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const card = btn.closest('.sort-card');
+        card.querySelectorAll('.sort-btn').forEach(b => b.classList.remove('selected'));
+        btn.classList.add('selected');
+        card.dataset.selected = btn.dataset.cat;
+        card.classList.remove('is-correct','is-wrong');
+        card.classList.remove('graded');
+        const status = document.getElementById('sortStatus');
+        if(status) status.textContent = 'Selections updated';
+      });
+    });
+    const check = document.getElementById('checkSort');
+    if(check) check.addEventListener('click', () => {
+      let correct = 0;
+      const cards = Array.from(document.querySelectorAll('.sort-card'));
+      cards.forEach(card => {
+        const selected = card.dataset.selected || '';
+        const answer = card.dataset.answer || '';
+        card.classList.add('graded');
+        card.classList.toggle('is-correct', selected && selected === answer);
+        card.classList.toggle('is-wrong', !!selected && selected !== answer);
+        if(selected === answer) correct += 1;
+      });
+      const status = document.getElementById('sortStatus');
+      if(status) status.textContent = `${correct}/${cards.length} labels matched the lesson model`;
+      saveStatus();
+    });
+  }
+  function initScenario(){
+    const feedback = document.getElementById('scenarioFeedback');
+    document.querySelectorAll('.scenario-option').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.scenario-option').forEach(b => b.classList.remove('selected'));
+        btn.classList.add('selected');
+        if(feedback) feedback.textContent = btn.dataset.feedback || '';
+        saveStatus();
+      });
+    });
+  }
+  function computeStatus(){
+    const textareas = Array.from(document.querySelectorAll('textarea'));
+    const filled = textareas.filter(el => (el.value || '').trim().length > 0).length;
+    const cards = Array.from(document.querySelectorAll('.sort-card'));
+    const sortDone = cards.length > 0 && cards.every(card => card.classList.contains('graded') && card.dataset.selected === card.dataset.answer);
+    const scenarioDone = !!document.querySelector('.scenario-option.selected');
+    if(filled >= 2 && sortDone && scenarioDone) return 'complete';
+    if(filled > 0 || scenarioDone || document.querySelector('.sort-btn.selected')) return 'started';
+    return 'new';
+  }
+  function saveStatus(){ store.set(STATUS_PREFIX + pageId, computeStatus()); }
+  function resetLesson(){
+    document.querySelectorAll('textarea').forEach(el => el.value = '');
+    document.querySelectorAll('.sort-btn,.scenario-option').forEach(el => el.classList.remove('selected'));
+    document.querySelectorAll('.sort-card').forEach(card => { card.classList.remove('graded','is-correct','is-wrong'); delete card.dataset.selected; });
+    const status = document.getElementById('sortStatus'); if(status) status.textContent = 'Not checked yet';
+    const feedback = document.getElementById('scenarioFeedback'); if(feedback) feedback.textContent = 'Pick one response to see the lesson transfer.';
+    store.set(STATUS_PREFIX + pageId, 'new');
+  }
+  function initReset(){
+    const btn = document.getElementById('resetLesson');
+    if(btn) btn.addEventListener('click', resetLesson);
+  }
+  function init(){
+    initGrade();
+    initSort();
+    initScenario();
+    initReset();
+    updateProgressBar();
+    setTimeout(saveStatus, 80);
+    window.addEventListener('scroll', updateProgressBar, {passive:true});
+    document.addEventListener('input', () => setTimeout(saveStatus, 30), true);
+    document.addEventListener('click', () => setTimeout(saveStatus, 40), true);
+  }
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+</script>
+</body>
+</html>
